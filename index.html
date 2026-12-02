@@ -887,6 +887,53 @@ a.badge.via-base { text-decoration: none; }
 .modal-foot { justify-content: flex-end; padding: 24px; }
 .modal-foot .btn { flex: 0 0 auto; }
 @media (max-width: 480px) { .modal-foot .btn { flex: 1 1 auto; } }
+/* toolbar + create, sortable headers, pagination (as in the current Business Studio list) */
+.cl-card .toolbar { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
+.cl-card .toolbar .field-search { width: 320px; flex: 0 1 320px; }
+.tb-spacer { flex: 1; }
+.btn-icon.cl-add { width: 40px; height: 40px; padding: 0; justify-content: center; }
+.cl-head .th-sort .icon { color: #A4A7AE; }
+.cl-head .th-sort.on .icon { color: inherit; }
+.cl-head .num .th-sort { margin-left: auto; }
+.cl-tr .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (min-width: 901px) { .cl-tr { grid-template-columns: 52px minmax(180px, 1.3fr) minmax(110px, 0.9fr) 120px 170px minmax(300px, 1.4fr); } }
+.cl-empty { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 40px 16px; color: var(--fg-secondary); }
+.cl-empty strong { color: var(--fg-primary); }
+.cl-foot { min-height: 56px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 16px; border-top: 1px solid var(--border-subtle); }
+.pg-size { display: flex; align-items: center; gap: 8px; color: #414651; font-size: 14px; line-height: 20px; }
+.pg { display: flex; align-items: center; gap: 4px; }
+.pg button { border: 0; background: transparent; font: inherit; cursor: pointer; color: #414651; }
+.pg .pg-end { padding: 0 6px; font-size: 14px; font-weight: 600; }
+.pg .pg-arrow { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 6px; }
+.pg .pg-num { width: 40px; height: 40px; border-radius: 8px; font-size: 14px; font-weight: 500; }
+.pg .pg-num.on { background: #F5F5F5; color: #181D27; }
+.pg .pg-num:hover:not(.on), .pg .pg-arrow:hover:not(:disabled) { background: #FAFAFA; }
+.pg button:disabled { color: #A4A7AE; cursor: default; }
+.pg button:focus-visible, .dd-btn:focus-visible, .dd-opt:focus-visible { outline: none; box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #1F7082; }
+/* custom dropdown */
+.dd { position: relative; display: inline-block; }
+.dd.dd-block { display: block; }
+.dd-btn { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 36px; min-width: 72px; padding: 0 10px 0 12px; border: 1px solid #D5D7DA; border-radius: 8px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(10,13,18,0.05); font: inherit; font-size: 16px; font-weight: 400; color: #181D27; cursor: pointer; text-align: left; }
+.dd-btn.input { width: 100%; height: 40px; }
+.dd-btn.is-ph { color: #717680; }
+.dd-btn[aria-invalid="true"] { border-color: #FDA29B; }
+.dd-btn .icon { color: #A4A7AE; flex: 0 0 auto; }
+.dd-btn[aria-expanded="true"] .icon { transform: rotate(180deg); }
+.dd-pop { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 50; min-width: 100%; max-height: 240px; overflow-y: auto; padding: 4px; display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E9EAEB; border-radius: 8px; box-shadow: 0 12px 16px -4px rgba(10,13,18,0.08), 0 4px 6px -2px rgba(10,13,18,0.03); }
+.dd-pop.up { top: auto; bottom: calc(100% + 4px); }
+.dd-opt { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; padding: 8px 10px; border: 0; border-radius: 6px; background: transparent; font: inherit; font-size: 14px; color: #181D27; text-align: left; cursor: pointer; }
+.dd-opt:hover { background: #FAFAFA; }
+.dd-opt.on { background: #F5F5F5; font-weight: 600; }
+.dd-opt .icon { color: #1F7082; }
+/* create panel (design system: header like the modal) */
+.cr-panel .drawer-head { min-height: 0; padding: 24px 56px 20px 24px; }
+.cr-panel .drawer-head .close { top: 20px; right: 20px; width: 28px; height: 28px; padding: 5px; border-radius: 4px; color: #A4A7AE; }
+.cr-panel .drawer-body { gap: 20px; }
+.cr-panel .drawer-foot { padding: 16px 24px 24px; }
+.cr-panel .req { color: #1F7082; margin-left: 2px; }
+.cr-panel .err { color: #D92D20; font-size: 14px; }
+.cr-panel .f-hint { font-style: normal; font-size: 14px; color: #717680; margin-top: -12px; }
+.cr-panel .input[aria-invalid="true"] { border-color: #FDA29B; }
 </style>
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #181D27; background: #FAFAFA; min-height: 100vh; display: flex; flex-direction: column; font-size: 14px; line-height: 20px">
@@ -909,6 +956,7 @@ a.badge.via-base { text-decoration: none; }
     <symbol id="i-select-chevron" viewBox="0 0 24 24"><path d="M8.75 10.25L12 13.75L15.25 10.25"></path></symbol>
     <symbol id="i-refresh-cw-05" viewBox="0 0 24 24"><path d="M16.25 19.36C12.18 21.71 6.99 20.32 4.64 16.25M20.45 12.89C20.18 15.5 18.7 17.95 16.25 19.36M4.64 16.25L4.39 15.82M7.75 4.64C11.82 2.29 17.01 3.68 19.36 7.75M3.55 11.11C3.82 8.5 5.3 6.05 7.75 4.64M19.36 7.75L19.61 8.18M3.49 18.07L4.23 15.33L6.96 16.07M17.04 7.93L19.77 8.67L20.51 5.93"></path></symbol>
     <symbol id="i-filter-funnel-02" viewBox="0 0 24 24"><path d="M4.58 3L19.42 3M9.5 19.82L9.5 13.11M14.5 13.11L14.5 18.46M14 19.2L10.6 20.56M9.09 12.04L3.39 5.67M20.61 5.67L14.91 12.04M14.5 18.46C14.5 18.65 14.5 18.75 14.47 18.84M14 19.2C14.18 19.13 14.27 19.09 14.34 19.03M14.47 18.84C14.44 18.91 14.4 18.98 14.34 19.03M9.5 19.82C9.5 20.21 9.5 20.41 9.58 20.54M10.6 20.56C10.23 20.71 10.05 20.78 9.9 20.75M9.58 20.54C9.66 20.65 9.77 20.72 9.9 20.75M9.5 13.11C9.5 12.89 9.5 12.77 9.48 12.66M9.09 12.04C9.24 12.21 9.32 12.3 9.37 12.39M9.48 12.66C9.45 12.57 9.42 12.48 9.37 12.39M14.5 13.11C14.5 12.89 14.5 12.77 14.52 12.66M14.91 12.04C14.76 12.21 14.68 12.3 14.63 12.39M14.52 12.66C14.54 12.57 14.58 12.48 14.63 12.39M19.42 3C20.56 3 21.12 3 21.4 3.23M20.61 5.67C21.37 4.82 21.75 4.4 21.76 4.04M21.4 3.23C21.64 3.43 21.77 3.73 21.76 4.04M4.58 3C3.44 3 2.88 3 2.6 3.23M3.39 5.67C2.63 4.82 2.25 4.4 2.24 4.04M2.6 3.23C2.36 3.43 2.22 3.73 2.24 4.04"></path></symbol>
+    <symbol id="i-switch-vertical-01" viewBox="0 0 24 24"><path d="M7 4V20M7 20L3 16M7 20L11 16M17 20V4M17 4L13 8M17 4L21 8"></path></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17L4 12"></path></symbol>
     <symbol id="i-x-close" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6L18 18"></path></symbol>
     <symbol id="i-link-external-02" viewBox="0 0 24 24"><path d="M21 9L21 3L15 3M21 3L12 12M16.2 21L7.8 21M3 16.2L3 7.8M10 3L7.8 3M21 16.2L21 14M7.8 21C6.12 21 5.28 21 4.64 20.67M3 16.2C3 17.88 3 18.72 3.33 19.36M4.64 20.67C4.07 20.39 3.61 19.93 3.33 19.36M16.2 21C17.88 21 18.72 21 19.36 20.67M21 16.2C21 17.88 21 18.72 20.67 19.36M19.36 20.67C19.93 20.39 20.39 19.93 20.67 19.36M3 7.8C3 6.12 3 5.28 3.33 4.64M7.8 3C6.12 3 5.28 3 4.64 3.33M3.33 4.64C3.61 4.07 4.07 3.61 4.64 3.33"></path></symbol>
@@ -1029,6 +1077,8 @@ a.badge.via-base { text-decoration: none; }
               <input type="text" value="{{ q }}" onChange="{{ onQ }}" placeholder="Search" aria-label="Search document classes">
               <sc-if value="{{ hasQ }}" hint-placeholder-val="{{ false }}"><button type="button" class="clear-x" onClick="{{ clearQ }}" aria-label="Clear search" title="Clear"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-x-close"></use></svg></button></sc-if>
             </label>
+            <span class="tb-spacer"></span>
+            <button type="button" class="btn btn-primary btn-icon cl-add" onClick="{{ openCreate }}" aria-label="Create document class" title="Create document class"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-plus"></use></svg></button>
           </div>
           <div class="bulk">
             <sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}">
@@ -1043,18 +1093,54 @@ a.badge.via-base { text-decoration: none; }
           </div>
           <div class="cl-table" role="grid">
             <a class="open-class" href="class-editor.html" hidden tabindex="-1" aria-hidden="true"></a>
-            <div class="cl-tr cl-head" role="row"><div class="cbcell"><button type="button" class="cb-all" onClick="{{ toggleAll }}" aria-label="Select all shown document classes" aria-pressed="{{ allSelAria }}"><span class="cb-fake {{ allCbCls }}"><sc-if value="{{ allSel }}" hint-placeholder-val="{{ false }}"><svg class="icon" width="12" height="12" aria-hidden="true"><use href="#i-check"></use></svg></sc-if><sc-if value="{{ someSel }}" hint-placeholder-val="{{ false }}"><span class="cb-dash"></span></sc-if></span></button></div><div><button type="button" class="th-sort" onClick="{{ toggleSort }}">Name<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-{{ sortIcon }}"></use></svg></button></div><div>Namespace</div><div>Database</div><div class="num">Assigned descriptors</div><div>ID</div></div>
-            <sc-for list="{{ rows }}" as="r" hint-placeholder-count="7">
+            <div class="cl-tr cl-head" role="row"><div class="cbcell"><button type="button" class="cb-all" onClick="{{ toggleAll }}" aria-label="Select all shown document classes" aria-pressed="{{ allSelAria }}"><span class="cb-fake {{ allCbCls }}"><sc-if value="{{ allSel }}" hint-placeholder-val="{{ false }}"><svg class="icon" width="12" height="12" aria-hidden="true"><use href="#i-check"></use></svg></sc-if><sc-if value="{{ someSel }}" hint-placeholder-val="{{ false }}"><span class="cb-dash"></span></sc-if></span></button></div><div><button type="button" class="th-sort {{ sortCls.name }}" onClick="{{ sortBy.name }}" aria-sort="{{ sortAria.name }}">Name<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-{{ sortIco.name }}"></use></svg></button></div><div><button type="button" class="th-sort {{ sortCls.ns }}" onClick="{{ sortBy.ns }}" aria-sort="{{ sortAria.ns }}">Namespace<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-{{ sortIco.ns }}"></use></svg></button></div><div><button type="button" class="th-sort {{ sortCls.db }}" onClick="{{ sortBy.db }}" aria-sort="{{ sortAria.db }}">Database<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-{{ sortIco.db }}"></use></svg></button></div><div class="num"><button type="button" class="th-sort {{ sortCls.count }}" onClick="{{ sortBy.count }}" aria-sort="{{ sortAria.count }}">Assigned descriptors<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-{{ sortIco.count }}"></use></svg></button></div><div><button type="button" class="th-sort {{ sortCls.cid }}" onClick="{{ sortBy.cid }}" aria-sort="{{ sortAria.cid }}">ID<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-{{ sortIco.cid }}"></use></svg></button></div></div>
+            <sc-for list="{{ pageRows }}" as="r" hint-placeholder-count="7">
               <div class="cl-tr cl-row {{ r.cls }}" role="row" aria-selected="{{ r.selected }}" onDoubleClick="{{ r.open }}" title="Double-click to edit">
                 <div class="cbcell"><button type="button" class="cb-all" onClick="{{ r.pick }}" onDoubleClick="{{ r.stop }}" aria-label="Select {{ r.name }}" aria-pressed="{{ r.selected }}"><span class="cb-fake {{ r.cbCls }}"><sc-if value="{{ r.on }}" hint-placeholder-val="{{ false }}"><svg class="icon" width="12" height="12" aria-hidden="true"><use href="#i-check"></use></svg></sc-if></span></button></div>
                 <div class="nm">{{ r.name }}</div><div>{{ r.ns }}</div><div>{{ r.db }}</div><div class="num">{{ r.count }}</div><div class="mono">{{ r.cid }}</div>
               </div>
             </sc-for>
+            <sc-if value="{{ noRows }}" hint-placeholder-val="{{ false }}"><div class="cl-empty"><strong>No document classes found</strong><span>Nothing matches “{{ q }}”.</span></div></sc-if>
+          </div>
+          <div class="cl-foot">
+            <div class="pg-size"><span id="pg-size-lbl">Show</span>
+              <span class="dd"><button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="{{ sizeDD.exp }}" aria-labelledby="pg-size-lbl" onClick="{{ sizeDD.toggle }}" onBlur="{{ sizeDD.close }}" onKeyDown="{{ sizeDD.key }}"><span>{{ sizeDD.label }}</span><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
+                <sc-if value="{{ sizeDD.open }}" hint-placeholder-val="{{ false }}"><span class="dd-pop up" role="listbox"><sc-for list="{{ sizeDD.opts }}" as="o" hint-placeholder-count="4"><button type="button" role="option" tabindex="-1" class="dd-opt {{ o.cls }}" aria-selected="{{ o.sel }}" onMouseDown="{{ o.pick }}"><span>{{ o.label }}</span><sc-if value="{{ o.isSel }}" hint-placeholder-val="{{ false }}"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-check"></use></svg></sc-if></button></sc-for></span></sc-if>
+              </span><span>on page</span></div>
+            <nav class="pg" aria-label="Pagination">
+              <button type="button" class="pg-end" onClick="{{ goFirst }}" disabled="{{ atFirst }}">First</button>
+              <button type="button" class="pg-arrow" onClick="{{ goPrev }}" disabled="{{ atFirst }}" aria-label="Previous page"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-chevron-left"></use></svg></button>
+              <sc-for list="{{ pageLinks }}" as="pl" hint-placeholder-count="3"><button type="button" class="pg-num {{ pl.cls }}" onClick="{{ pl.go }}" aria-current="{{ pl.cur }}">{{ pl.n }}</button></sc-for>
+              <button type="button" class="pg-arrow" onClick="{{ goNext }}" disabled="{{ atLast }}" aria-label="Next page"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+              <button type="button" class="pg-end" onClick="{{ goLast }}" disabled="{{ atLast }}">Last</button>
+            </nav>
           </div>
         </section>
       </div>
     </main>
   </div>
+
+  <sc-if value="{{ crOpen }}" hint-placeholder-val="{{ false }}">
+    <button type="button" class="overlay" tabindex="-1" aria-label="Close panel" onClick="{{ closeCreate }}"></button>
+    <aside class="drawer cr-panel" role="dialog" aria-modal="true" aria-labelledby="cr-title" onKeyDown="{{ crKey }}">
+      <div class="drawer-head"><h2 id="cr-title">Create document class</h2>
+        <button type="button" class="close" onClick="{{ closeCreate }}" aria-label="Close"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-x-close"></use></svg></button></div>
+      <div class="drawer-body">
+        <label class="field"><span>Name<b class="req" aria-hidden="true">*</b></span><input class="input" type="text" value="{{ crV.name }}" onChange="{{ crName }}" aria-invalid="{{ crNameInv }}" autofocus>
+          <sc-if value="{{ crE.name }}" hint-placeholder-val="{{ false }}"><span class="err">{{ crE.name }}</span></sc-if></label>
+        <div class="field"><span id="cr-ns-lbl">Namespace<b class="req" aria-hidden="true">*</b></span>
+            <span class="dd dd-block"><button type="button" class="dd-btn input {{ crDD.ns.ph }}" aria-haspopup="listbox" aria-expanded="{{ crDD.ns.exp }}" aria-labelledby="cr-ns-lbl" aria-invalid="{{ crDD.ns.inv }}" onClick="{{ crDD.ns.toggle }}" onBlur="{{ crDD.ns.close }}" onKeyDown="{{ crDD.ns.key }}"><span>{{ crDD.ns.label }}</span><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
+              <sc-if value="{{ crDD.ns.open }}" hint-placeholder-val="{{ false }}"><span class="dd-pop" role="listbox"><sc-for list="{{ crDD.ns.opts }}" as="o" hint-placeholder-count="4"><button type="button" role="option" tabindex="-1" class="dd-opt {{ o.cls }}" aria-selected="{{ o.sel }}" onMouseDown="{{ o.pick }}"><span>{{ o.label }}</span><sc-if value="{{ o.isSel }}" hint-placeholder-val="{{ false }}"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-check"></use></svg></sc-if></button></sc-for></span></sc-if></span>
+            <sc-if value="{{ crE.ns }}" hint-placeholder-val="{{ false }}"><span class="err">{{ crE.ns }}</span></sc-if></div>
+        <div class="field"><span id="cr-db-lbl">Database<b class="req" aria-hidden="true">*</b></span>
+            <span class="dd dd-block"><button type="button" class="dd-btn input {{ crDD.db.ph }}" aria-haspopup="listbox" aria-expanded="{{ crDD.db.exp }}" aria-labelledby="cr-db-lbl" aria-invalid="{{ crDD.db.inv }}" onClick="{{ crDD.db.toggle }}" onBlur="{{ crDD.db.close }}" onKeyDown="{{ crDD.db.key }}"><span>{{ crDD.db.label }}</span><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
+              <sc-if value="{{ crDD.db.open }}" hint-placeholder-val="{{ false }}"><span class="dd-pop" role="listbox"><sc-for list="{{ crDD.db.opts }}" as="o" hint-placeholder-count="4"><button type="button" role="option" tabindex="-1" class="dd-opt {{ o.cls }}" aria-selected="{{ o.sel }}" onMouseDown="{{ o.pick }}"><span>{{ o.label }}</span><sc-if value="{{ o.isSel }}" hint-placeholder-val="{{ false }}"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-check"></use></svg></sc-if></button></sc-for></span></sc-if></span>
+            <sc-if value="{{ crE.db }}" hint-placeholder-val="{{ false }}"><span class="err">{{ crE.db }}</span></sc-if></div>
+        <em class="f-hint">The documents of this class are stored in the database.</em>
+      </div>
+      <div class="drawer-foot"><span class="spacer"></span><div class="actions"><button type="button" class="btn" onClick="{{ closeCreate }}">Cancel</button><button type="button" class="btn btn-primary" onClick="{{ doCreate }}">Create</button></div></div>
+    </aside>
+  </sc-if>
 
   <sc-if value="{{ delOpen }}" hint-placeholder-val="{{ false }}">
     <button type="button" class="overlay" tabindex="-1" aria-label="Close dialog" onClick="{{ cancelDelete }}"></button>
@@ -1246,6 +1332,20 @@ function matchesAll(query, fields) {
   var hay = fields.join(' ').toLowerCase();
   return words.every(function (w) { return hay.indexOf(w) >= 0; });
 }
+/* Extra sample classes so the list pages (fictional names) */
+var EXTRA_CLASSES = [
+  ['Annual report', 'acme', 'DMS', 6], ['Approval memo', 'acme', 'DMS', 4], ['Board minutes', 'acme', 'DMS archive', 7], ['Certificate', 'acme', 'DMS', 3],
+  ['Customer correspondence', 'acme', 'DMS', 9], ['Delivery note', 'procurement', 'DMS', 8], ['Employment contract', 'ser.hr', 'DMS', 12], ['Expense report', 'finance', 'DMS', 7],
+  ['Framework agreement', 'ser.contract', 'DMS', 14], ['Insurance policy', 'acme', 'DMS archive', 6], ['Invoice archive', 'finance', 'DMS archive', 9], ['Meeting minutes', 'acme', 'DMS', 5],
+  ['Non-disclosure agreement', 'ser.contract', 'DMS', 10], ['Offer', 'procurement', 'DMS', 6], ['Order confirmation', 'procurement', 'DMS', 7], ['Payslip', 'ser.hr', 'DMS', 8],
+  ['Policy document', 'acme', 'DMS', 4], ['Project document', 'acme', 'DMS', 6], ['Purchase order', 'procurement', 'DMS', 9], ['Quality report', 'acme', 'DMS', 5],
+  ['Receipt', 'finance', 'DMS', 4], ['Service agreement', 'ser.contract', 'DMS', 13], ['Supplier contract', 'procurement', 'DMS', 11], ['Technical drawing', 'acme', 'DMS archive', 3],
+  ['Training certificate', 'ser.hr', 'DMS', 5]
+];
+var NEW_NS = ['acme', 'acme.archive', 'finance', 'procurement'];
+var DBS = ['DMS', 'DMS archive'];
+function guidOf(seed) { var h = [0x811c9dc5, 0x1b873593, 0x85ebca6b, 0xc2b2ae35]; for (var i = 0; i < seed.length; i++) for (var k = 0; k < 4; k++) { h[k] ^= seed.charCodeAt(i) + k; h[k] = Math.imul(h[k], 16777619 + k * 2); } var x = h.map(function (v) { return ('00000000' + (v >>> 0).toString(16)).slice(-8); }).join(''); return x.slice(0, 8) + '-' + x.slice(8, 12) + '-4' + x.slice(13, 16) + '-a' + x.slice(17, 20) + '-' + x.slice(20, 32); }
+function sortMap(fn) { var o = {}; ['name', 'ns', 'db', 'count', 'cid'].forEach(function (k) { o[k] = fn(k); }); return o; }
 function cmp(a, b) { var x = a.toLowerCase(), y = b.toLowerCase(); return x < y ? -1 : x > y ? 1 : 0; }
 function clone(x) { return JSON.parse(JSON.stringify(x)); }
 function typeLine(d) { return d.type + (d.multi ? ' (' + d.multi.toLowerCase() + ')' : '') + ' · ' + d.ns; }
@@ -1253,21 +1353,42 @@ function typeLine(d) { return d.type + (d.multi ? ' (' + d.multi.toLowerCase() +
 class Component extends DCLogic {
   renderVals() {
     var self = this;
-    var s = Object.assign({ q: '', sel: {}, gone: {}, del: null, toast: null, sort: 1, open: { 'Data model': true, Jobs: false } }, this.state || {});
+    var s = Object.assign({ q: '', sel: {}, gone: {}, del: null, toast: null, cr: null, dd: null, added: [], size: 25, page: 1, sortKey: 'name', sortDir: 1, sort: 1, open: { 'Data model': true, Jobs: false } }, this.state || {});
     var classes = initClasses();
-    var rows = classes.filter(function (c) { return !s.gone[c.id] && matchesAll(s.q, [c.name, c.ns, c.db, c.cid]); })
-      .sort(function (a, b) { return cmp(a.name, b.name) * s.sort; })
+    var all = classes.map(function (c) { return { key: 'c' + c.id, name: c.name, ns: c.ns, db: c.db, cid: guidOf(c.name + c.ns), count: Object.keys(effective(classes, c)).length }; })
+      .concat(EXTRA_CLASSES.map(function (x, i) { return { key: 'x' + i, name: x[0], ns: x[1], db: x[2], cid: guidOf(x[0] + x[1]), count: x[3] }; }))
+      .concat((s.added || []).map(function (x, i) { return { key: 'n' + i, name: x.name, ns: x.ns, db: x.db, cid: guidOf(x.name + x.ns + 'new'), count: 0 }; }));
+    var sk = s.sortKey || 'name', sd = s.sortDir || 1;
+    var rows = all.filter(function (c) { return !s.gone[c.key] && matchesAll(s.q, [c.name, c.ns, c.db, c.cid]); })
+      .sort(function (a, b) { var r = sk === 'count' ? a.count - b.count : cmp(String(a[sk]), String(b[sk])); return (r || cmp(a.name, b.name)) * sd; })
       .map(function (c) {
-        var on = !!(s.sel || {})[c.id];
-        return { name: c.name, ns: c.ns, db: c.db, cid: c.cid, count: Object.keys(effective(classes, c)).length,
+        var on = !!(s.sel || {})[c.key];
+        return { key: c.key, name: c.name, ns: c.ns, db: c.db, cid: c.cid, count: c.count,
           on: on, selected: on ? 'true' : 'false', cls: on ? 'selected' : '', cbCls: on ? 'on' : '',
           stop: function (e) { if (e && e.stopPropagation) e.stopPropagation(); },
           open: function (e) { if (e && e.preventDefault) e.preventDefault(); try { window.getSelection && window.getSelection().removeAllRanges(); } catch (x) {} var a = document.querySelector('.open-class'); if (a) a.click(); },
-          pick: function () { var n = Object.assign({}, self.st ? self.st().sel : (self.state || {}).sel || {}); if (n[c.id]) delete n[c.id]; else n[c.id] = true; self.setState({ sel: n }); } };
+          pick: function () { var n = Object.assign({}, self.st().sel || {}); if (n[c.key]) delete n[c.key]; else n[c.key] = true; self.setState({ sel: n }); } };
       });
+    var size = s.size || 25, pages = Math.max(1, Math.ceil(rows.length / size)), page = Math.min(s.page || 1, pages);
+    var pageRows = rows.slice((page - 1) * size, page * size);
     var selN = rows.filter(function (r) { return r.on; }).length;
     var selNames = rows.filter(function (r) { return r.on; }).map(function (r) { return r.name; });
     var closeDel = function () { self.setState({ del: null }); };
+    var crErr = {};
+    if (s.cr) {
+      var nm0 = (s.cr.name || '').trim();
+      if (!nm0) { if (s.cr.tried) crErr.name = 'Enter a name.'; }
+      else if (all.some(function (c) { return !s.gone[c.key] && c.ns === s.cr.ns && c.name.toLowerCase() === nm0.toLowerCase(); })) crErr.name = 'A document class named “' + nm0 + '” already exists in ' + s.cr.ns + '.';
+      if (!s.cr.ns && s.cr.tried) crErr.ns = 'Select a namespace.';
+      if (!s.cr.db && s.cr.tried) crErr.db = 'Select a database.';
+    }
+    var doCreate = function () {
+      var c = self.st().cr; if (!c) return; var nm = (c.name || '').trim();
+      var bad = !nm || !c.ns || !c.db || all.some(function (x) { return !(self.st().gone || {})[x.key] && x.ns === c.ns && x.name.toLowerCase() === nm.toLowerCase(); });
+      if (bad) return self.setState({ cr: Object.assign({}, c, { tried: true }) });
+      clearTimeout(self._tt); self._tt = setTimeout(function () { self.setState({ toast: null }); }, 8000);
+      self.setState({ cr: null, dd: null, q: '', added: (self.st().added || []).concat([{ name: nm, ns: c.ns, db: c.db }]), toast: { title: 'Document class “' + nm + '” created' } });
+    };
     var doDelete = function () {
       var cur = self.st(), ids = (cur.del || {}).ids || [], g = Object.assign({}, cur.gone || {}), n = ids.length, nm = (cur.del || {}).name;
       ids.forEach(function (id) { g[id] = true; });
@@ -1276,21 +1397,53 @@ class Component extends DCLogic {
     };
     return {
       navGroups: navGroups(self, Object.assign({}, s, { open: s.open }), 'Document classes'),
-      q: s.q, hasQ: !!s.q, onQ: function (e) { self.setState({ q: e.target.value }); }, clearQ: function () { self.setState({ q: '' }); },
+      q: s.q, hasQ: !!s.q, onQ: function (e) { self.setState({ q: e.target.value, page: 1 }); }, clearQ: function () { self.setState({ q: '', page: 1 }); },
       hasSel: selN > 0, noSel: selN === 0, selCount: selN, selNoun: selN === 1 ? 'item' : 'items', oneSel: selN === 1, rowCount: rows.length, rows: rows,
-      allSel: rows.length > 0 && rows.every(function (r) { return r.on; }), someSel: selN > 0 && !rows.every(function (r) { return r.on; }),
-      allCbCls: selN > 0 ? 'on' : '', allSelAria: rows.length > 0 && rows.every(function (r) { return r.on; }) ? 'true' : 'false',
-      toggleAll: function () { var all = rows.length > 0 && rows.every(function (r) { return r.on; }); var n = {}; if (!all) classes.forEach(function (c) { if (rows.some(function (r) { return r.cid === c.cid; })) n[c.id] = true; }); self.setState({ sel: n }); },
-      askDelete: function () { var ids = classes.filter(function (c) { return (self.st().sel || {})[c.id] && !(self.st().gone || {})[c.id]; }).map(function (c) { return c.id; }); if (ids.length) self.setState({ del: { ids: ids, name: selNames[0] } }); },
+      allSel: pageRows.length > 0 && pageRows.every(function (r) { return r.on; }), someSel: selN > 0 && !(pageRows.length > 0 && pageRows.every(function (r) { return r.on; })),
+      allCbCls: selN > 0 ? 'on' : '', allSelAria: pageRows.length > 0 && pageRows.every(function (r) { return r.on; }) ? 'true' : 'false',
+      toggleAll: function () { var allOn = pageRows.length > 0 && pageRows.every(function (r) { return r.on; }); var n = {}; if (!allOn) pageRows.forEach(function (r) { n[r.key] = true; }); self.setState({ sel: n }); },
+      askDelete: function () { var ids = rows.filter(function (r) { return r.on; }).map(function (r) { return r.key; }); if (ids.length) self.setState({ del: { ids: ids, name: selNames[0] } }); },
       delOpen: !!s.del, cancelDelete: closeDel, confirmDelete: doDelete,
       delTitle: !s.del ? '' : s.del.ids.length === 1 ? 'Delete document class “' + s.del.name + '”?' : 'Delete ' + s.del.ids.length + ' document classes?',
       delText: !s.del ? '' : (s.del.ids.length === 1 ? 'It' : 'They') + ' can only be deleted if not in use. This can’t be undone.',
       delKey: function (e) { if (e.key === 'Escape') closeDel(); },
       hasToast: !!s.toast, toastTitle: s.toast ? s.toast.title : '', dismissToast: function () { self.setState({ toast: null }); },
-      sortIcon: s.sort > 0 ? 'arrow-down' : 'arrow-up', toggleSort: function () { self.setState({ sort: -s.sort }); }
+      sortBy: sortMap(function (k) { return function () { var cur = self.st(); self.setState({ sortKey: k, sortDir: (cur.sortKey || 'name') === k ? -(cur.sortDir || 1) : 1, page: 1 }); }; }),
+      sortIco: sortMap(function (k) { return sk === k ? (sd > 0 ? 'arrow-down' : 'arrow-up') : 'switch-vertical-01'; }),
+      sortCls: sortMap(function (k) { return sk === k ? 'on' : ''; }),
+      sortAria: sortMap(function (k) { return sk === k ? (sd > 0 ? 'ascending' : 'descending') : 'none'; }),
+      pageRows: pageRows, noRows: rows.length === 0,
+      atFirst: page <= 1, atLast: page >= pages,
+      goFirst: function () { self.setState({ page: 1 }); }, goLast: function () { self.setState({ page: pages }); },
+      goPrev: function () { self.setState({ page: Math.max(1, page - 1) }); }, goNext: function () { self.setState({ page: Math.min(pages, page + 1) }); },
+      pageLinks: (function () { var a = Math.max(1, Math.min(page - 1, pages - 2)), out = []; for (var i = a; i <= Math.min(pages, a + 2); i++) (function (n) { out.push({ n: n, cur: n === page ? 'page' : 'false', cls: n === page ? 'on' : '', go: function () { self.setState({ page: n }); } }); })(i); return out; })(),
+      sizeDD: self.dd('size', [[10, '10'], [25, '25'], [50, '50'], [100, '100']], size, function (v) { self.setState({ size: v, page: 1 }); }, ''),
+      crOpen: !!s.cr, crV: s.cr || {}, crE: crErr, crNameInv: crErr.name ? 'true' : 'false',
+      crName: function (e) { var c = self.st().cr; self.setState({ cr: Object.assign({}, c, { name: e.target.value }) }); },
+      crDD: s.cr ? { ns: self.dd('cr-ns', NEW_NS.map(function (x) { return [x, x]; }), s.cr.ns, function (v) { self.setState({ cr: Object.assign({}, self.st().cr, { ns: v }) }); }, 'Select a namespace', !!crErr.ns),
+                     db: self.dd('cr-db', DBS.map(function (x) { return [x, x]; }), s.cr.db, function (v) { self.setState({ cr: Object.assign({}, self.st().cr, { db: v }) }); }, 'Select a database', !!crErr.db) } : {},
+      openCreate: function () { self.setState({ cr: { name: '', ns: NEW_NS[0], db: '', tried: false } }); },
+      closeCreate: function () { self.setState({ cr: null, dd: null }); },
+      crKey: function (e) { if (e.key === 'Escape' && !self.st().dd) self.setState({ cr: null }); else if (e.key === 'Enter' && e.target && e.target.tagName === 'INPUT') { e.preventDefault(); doCreate(); } },
+      doCreate: function () { doCreate(); }
     };
   }
   st() { return Object.assign({ open: { 'Data model': true, Jobs: false } }, this.state || {}); }
+  /* custom dropdown (no native select menu): one open at a time, kept in state.dd */
+  dd(key, list, value, onPick, ph, invalid) {
+    var self = this, isOpen = (this.state || {}).dd === key;
+    var hit = list.filter(function (o) { return o[0] === value; })[0];
+    var setOpen = function (v) { self.setState({ dd: v ? key : null }); };
+    return { label: hit ? hit[1] : ph, ph: hit ? '' : 'is-ph', open: isOpen, exp: isOpen ? 'true' : 'false', inv: invalid ? 'true' : 'false',
+      toggle: function () { setOpen((self.state || {}).dd !== key); },
+      close: function () { if ((self.state || {}).dd === key) setOpen(false); },
+      key: function (e) {
+        var i = list.map(function (o) { return o[0]; }).indexOf(value);
+        if (e.key === 'Escape' && (self.state || {}).dd === key) { e.preventDefault(); e.stopPropagation(); setOpen(false); }
+        else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); var j = Math.max(0, Math.min(list.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1))); onPick(list[j][0]); }
+      },
+      opts: list.map(function (o) { var on = o[0] === value; return { label: o[1], sel: on ? 'true' : 'false', isSel: on, cls: on ? 'on' : '', pick: function (e) { e.preventDefault(); onPick(o[0]); self.setState({ dd: null }); } }; }) };
+  }
 }
 </script>
 </body>
