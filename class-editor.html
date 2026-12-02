@@ -1340,6 +1340,16 @@ a.badge.via-base { text-decoration: none; }
 .btn-primary.btn-icon, .btn-primary.btn-icon:hover:not(:disabled) { color: #9BBFC7; }
 .btn-primary.btn-icon:disabled { color: #A4A7AE; }
 .btn-icon.btn-sm, .btn-icon.cl-add { width: 36px; height: 36px; padding: 8px; border-radius: 8px; }
+/* dialog tabs: as many as fit; the rest in "More ···" (selected tab always visible) */
+.dlg-tabs-wrap { position: relative; flex: 1 1 auto; min-width: 0; display: flex; }
+.de-bar .dlg-tabs { overflow: visible; flex: 0 0 auto; }
+.dlg-measure { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; overflow: visible; white-space: nowrap; }
+.tab-more-wrap { position: relative; display: flex; }
+.tab-more { gap: 6px; }
+.tab-more .icon { color: #A4A7AE; }
+.tab-more-pop { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; min-width: 200px; max-height: 320px; overflow-y: auto; padding: 4px; display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E9EAEB; border-radius: 8px; box-shadow: 0 12px 16px -4px rgba(10,13,18,0.08), 0 4px 6px -2px rgba(10,13,18,0.03); }
+.tab-more-item { min-height: 40px; padding: 8px 10px; border: 0; border-radius: 6px; background: transparent; font: inherit; font-size: 14px; font-weight: 500; color: #414651; text-align: left; white-space: nowrap; cursor: pointer; }
+.tab-more-item:hover { background: #FAFAFA; color: #181D27; }
 </style>
 </helmet>
 <div class="app-shell" style="font-family: Inter, system-ui, sans-serif; color: #181D27; background: #FAFAFA; display: flex; flex-direction: column; font-size: 14px; line-height: 20px">
@@ -1352,6 +1362,7 @@ a.badge.via-base { text-decoration: none; }
     <symbol id="i-columns-03" viewBox="0 0 24 24"><path d="M9 3V21M15 3V21M7.8 21H16.2C17.88 21 18.72 21 19.36 20.67C19.93 20.39 20.39 19.93 20.67 19.36C21 18.72 21 17.88 21 16.2V7.8C21 6.12 21 5.28 20.67 4.64C20.39 4.07 19.93 3.61 19.36 3.33C18.72 3 17.88 3 16.2 3H7.8C6.12 3 5.28 3 4.64 3.33C4.07 3.61 3.61 4.07 3.33 4.64C3 5.28 3 6.12 3 7.8V16.2C3 17.88 3 18.72 3.33 19.36C3.61 19.93 4.07 20.39 4.64 20.67C5.28 21 6.12 21 7.8 21Z"></path></symbol>
     <symbol id="i-plus-circle" viewBox="0 0 24 24"><path d="M12 8V16M8 12H16M22 12C22 17.52 17.52 22 12 22C6.48 22 2 17.52 2 12C2 6.48 6.48 2 12 2C17.52 2 22 6.48 22 12Z"></path></symbol>
     <symbol id="i-edit-02" viewBox="0 0 24 24"><path d="M18 10L14 6M2.5 21.5L5.88 21.12C6.3 21.08 6.5 21.06 6.7 20.99C6.87 20.94 7.04 20.86 7.19 20.76C7.36 20.65 7.51 20.5 7.8 20.2L21 7C22.1 5.9 22.1 4.1 21 3C19.9 1.9 18.1 1.9 17 3L3.8 16.2C3.5 16.5 3.35 16.64 3.24 16.81C3.14 16.96 3.06 17.13 3.01 17.3C2.94 17.5 2.92 17.7 2.88 18.12L2.5 21.5"></path></symbol>
+    <symbol id="i-dots-horizontal" viewBox="0 0 24 24"><path d="M12 13C12.55 13 13 12.55 13 12C13 11.45 12.55 11 12 11C11.45 11 11 11.45 11 12C11 12.55 11.45 13 12 13ZM19 13C19.55 13 20 12.55 20 12C20 11.45 19.55 11 19 11C18.45 11 18 11.45 18 12C18 12.55 18.45 13 19 13ZM5 13C5.55 13 6 12.55 6 12C6 11.45 5.55 11 5 11C4.45 11 4 11.45 4 12C4 12.55 4.45 13 5 13Z"></path></symbol>
     <symbol id="i-dots-grid" viewBox="0 0 24 24"><path d="M9 6H9.01M9 12H9.01M9 18H9.01M15 6H15.01M15 12H15.01M15 18H15.01"></path></symbol>
     <symbol id="i-user-plus-01" viewBox="0 0 24 24"><path d="M12 15.5H7.5C6.1 15.5 5.4 15.5 4.83 15.67C3.55 16.06 2.56 17.05 2.17 18.33C2 18.9 2 19.6 2 21M19 21V15M16 18H22M14.5 7.5C14.5 9.99 12.49 12 10 12C7.51 12 5.5 9.99 5.5 7.5C5.5 5.01 7.51 3 10 3C12.49 3 14.5 5.01 14.5 7.5"></path></symbol>
     <symbol id="i-search-lg" viewBox="0 0 24 24"><path d="M21 21L17.5 17.5M20 11.5C20 16.19 16.19 20 11.5 20C6.81 20 3 16.19 3 11.5C3 6.81 6.81 3 11.5 3C16.19 3 20 6.81 20 11.5"></path></symbol>
@@ -1519,10 +1530,19 @@ a.badge.via-base { text-decoration: none; }
             <section class="card de-canvas" aria-label="Dialog">
               <div class="de-bar">
                 <!-- Dialog definitions: design-system tabs + icon buttons for the selected one + secondary "Dialog definition" button -->
+                <div class="dlg-tabs-wrap">
                 <div class="tabs dlg-tabs" role="tablist" aria-label="Dialog definitions">
                   <sc-for list="{{ dlgTabs }}" as="d" hint-placeholder-count="2">
                     <button type="button" role="tab" class="tab" aria-selected="{{ d.selected }}" onClick="{{ d.pick }}" title="{{ d.tip }}">{{ d.label }}</button>
                   </sc-for>
+                  <sc-if value="{{ dlgHasMore }}" hint-placeholder-val="{{ false }}">
+                    <span class="tab-more-wrap"><button type="button" class="tab tab-more" aria-haspopup="menu" aria-expanded="{{ dlgMoreExp }}" onClick="{{ dlgMoreToggle }}" onBlur="{{ dlgMoreClose }}" onKeyDown="{{ dlgMoreKey }}" title="{{ dlgMoreTip }}">More<svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-dots-horizontal"></use></svg></button>
+                      <sc-if value="{{ dlgMoreOpen }}" hint-placeholder-val="{{ false }}"><span class="tab-more-pop" role="menu" aria-label="More dialog definitions"><sc-for list="{{ dlgMoreItems }}" as="m" hint-placeholder-count="2"><button type="button" role="menuitem" tabindex="-1" class="tab-more-item" onMouseDown="{{ m.pick }}" title="{{ m.tip }}">{{ m.label }}</button></sc-for></span></sc-if>
+                    </span>
+                  </sc-if>
+                </div>
+                <!-- hidden copy of every tab, used only to measure how many fit -->
+                <div class="tabs dlg-measure" aria-hidden="true"><sc-for list="{{ dlgAllLabels }}" as="l" hint-placeholder-count="2"><span class="tab">{{ l }}</span></sc-for><span class="tab tab-more">More<svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-dots-horizontal"></use></svg></span></div>
                 </div>
                 <div class="icon-group dlg-acts">
                   <button type="button" class="btn btn-icon" onClick="{{ editDlg }}" aria-label="Edit dialog definition {{ dlgName }}" title="Edit dialog definition"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-edit-02"></use></svg></button>
@@ -2450,13 +2470,35 @@ var DLG_TYPES = ['Default', 'Doxis Web – Quick filing', 'Doxis Web – Search'
 var FIELD_MIN_W = 180; // narrowest a field gets in the editor before the groups scroll sideways // groups side by side in one row of a dialog (at least 5 needed)
 var SYS = [['CheckOutDate', 'Date/time'], ['CheckOutUser', 'String'], ['ClassName', 'String'], ['CreationDate', 'Date/time'], ['CurrentVersion', 'Integer'], ['Database', 'String'], ['AverageRating', 'Floating point'], ['ContentLink', 'String']];
 class Component extends DCLogic {
+  /* how many dialog tabs fit next to the actions; the rest go into "More" */
+  scheduleDlgFit() {
+    var self = this;
+    clearTimeout(this._fitT);
+    this._fitT = setTimeout(function () {
+      var wrap = document.querySelector('.dlg-tabs-wrap'), meas = document.querySelector('.dlg-measure');
+      if (!wrap || !meas) return;
+      if (!self._fitRO && window.ResizeObserver) { self._fitRO = new ResizeObserver(function () { self.scheduleDlgFit(); }); self._fitRO.observe(wrap); }
+      var items = Array.prototype.slice.call(meas.children), more = items.pop();
+      var widths = items.map(function (el) { return el.getBoundingClientRect().width; });
+      var gap = 2, pad = 2, avail = wrap.clientWidth - 1;
+      var total = widths.reduce(function (a, w) { return a + w; }, 0) + gap * Math.max(0, widths.length - 1) + pad;
+      var fit = widths.length;
+      if (total > avail) {
+        var room = avail - pad - more.getBoundingClientRect().width - gap, used = 0; fit = 0;
+        for (var i = 0; i < widths.length; i++) { var add = widths[i] + (i ? gap : 0); if (used + add > room) break; used += add; fit++; }
+        fit = Math.max(1, fit);
+      }
+      var cur = self.st().dlgFit, val = fit >= widths.length ? null : fit;
+      if (cur !== val) self.setState({ dlgFit: val, dlgMore: false });
+    }, 30);
+  }
   st() {
     var start = initClasses();
     var name = this.props.className || 'Contract';
     var d = { classes: null, saved: null, extra: {}, cid: (start.filter(function (c) { return c.name === name; })[0] || start[0]).id,
       tab: this.props.startTab === 'descriptors' ? 'descriptors' : 'dialog', dlg: 0, dtab: 0, lib: 'descriptors', show: 'all', lq: '',
       dq: '', filter: 'all', pq: '', hideAssigned: false,
-      modal: null, toast: null, flash: null, dragging: null, drop: null, target: null, over: null, overSide: null, dpanel: null, deps: null, fp: null, cd: null, typeMenu: null, whereOpen: null, dsel: {}, open: { 'Data model': true, Jobs: false } };
+      modal: null, toast: null, flash: null, dragging: null, drop: null, target: null, over: null, overSide: null, dpanel: null, deps: null, fp: null, cd: null, typeMenu: null, whereOpen: null, dlgFit: null, dlgMore: false, dsel: {}, open: { 'Data model': true, Jobs: false } };
     var s = this.state || {};
     var out = {};
     for (var k in d) out[k] = (s[k] === undefined ? d[k] : s[k]);
@@ -2641,6 +2683,11 @@ class Component extends DCLogic {
     var c = s.classes.filter(function (x) { return x.id === s.cid; })[0];
     var all = effective(s.classes, c), names = Object.keys(all);
     var dirty = JSON.stringify(s.classes) !== s.saved;
+    var dlgN = c.dialogs.length, dlgFit = s.dlgFit == null ? dlgN : Math.max(1, Math.min(dlgN, s.dlgFit));
+    var dlgVisible = [], dlgHidden = [];
+    for (var di = 0; di < dlgN; di++) (di < dlgFit ? dlgVisible : dlgHidden).push(di);
+    if (dlgHidden.indexOf(s.dlg) >= 0) { var dropped = dlgVisible.pop(); dlgVisible.push(s.dlg); dlgHidden = dlgHidden.filter(function (x) { return x !== s.dlg; }); dlgHidden.unshift(dropped); dlgHidden.sort(function (a, b) { return a - b; }); }
+    this.scheduleDlgFit();
     var dlg = c.dialogs[s.dlg] || c.dialogs[0];
     var tab = dlg.tabs[s.dtab] || dlg.tabs[0];
     // ===== Field type menu: "+" / New row → pick a type → a new field in a new row, its properties open =====
@@ -3332,9 +3379,17 @@ class Component extends DCLogic {
         if (!parts.length) return self.setState({ deps: Object.assign({}, st, { ruleErr: 'The assistant couldn’t find a value. Name it, for example: when the status is “Fixed term”.' }) });
         self.setState({ deps: Object.assign({}, st, { ruleErr: '', draft: Object.assign({}, st.draft, { rule: (neg ? '!=' : '=') + parts.join(';') }) }) });
       },
-      dlgTabs: c.dialogs.map(function (x, i) { var on = i === s.dlg;
+      dlgTabs: dlgVisible.map(function (i) { var x = c.dialogs[i], on = i === s.dlg;
         return { label: x.name, active: on, selected: on ? 'true' : 'false', cls: on ? 'is-active' : '', tip: x.type + (i === 0 ? ' – default dialog' : ''),
           pick: function () { if (self.st().dlg !== i) self.setState({ dlg: i, dtab: 0, target: null }); } }; }),
+      // tabs that don't fit go into "More": as in the design system tabs, the selected tab always stays visible
+      dlgHasMore: dlgHidden.length > 0, dlgMoreOpen: !!s.dlgMore && dlgHidden.length > 0, dlgMoreExp: s.dlgMore ? 'true' : 'false',
+      dlgMoreTip: dlgHidden.length + ' more dialog definition' + (dlgHidden.length === 1 ? '' : 's'),
+      dlgMoreToggle: function () { self.setState({ dlgMore: !self.st().dlgMore }); },
+      dlgMoreClose: function () { if (self.st().dlgMore) self.setState({ dlgMore: false }); },
+      dlgMoreKey: function (e) { if (e.key === 'Escape') { e.stopPropagation(); self.setState({ dlgMore: false }); } },
+      dlgMoreItems: dlgHidden.map(function (i) { var x = c.dialogs[i]; return { label: x.name, tip: x.type, pick: function (e) { e.preventDefault(); self.setState({ dlg: i, dtab: 0, target: null, dlgMore: false }); } }; }),
+      dlgAllLabels: c.dialogs.map(function (x) { return x.name; }),
       newDlg: function () { openDp('create', null); }, editDlg: function () { openDp('edit', s.dlg); }, dupDlg: function () { openDp('duplicate', s.dlg); },
       cantDelDlg: s.dlg === 0, delDlgTitle: s.dlg === 0 ? 'The default dialog can’t be deleted' : 'Delete dialog definition',
       delDlg: function () { if (s.dlg === 0) return; var n = 0; dlg.tabs.forEach(function (tb) { tb.groups.forEach(function (gg) { n += gg.fields.length; }); }); self.setState({ modal: { kind: 'deldlg', idx: s.dlg, title: dlg.name, n: n } }); },
