@@ -1008,6 +1008,16 @@ main.app-main > .content { flex: 1 1 auto; min-height: 0; display: flex; flex-di
 .btn-primary.btn-icon, .btn-primary.btn-icon:hover:not(:disabled) { color: #FFFFFF; }
 .btn-primary.btn-icon:disabled { color: #A4A7AE; }
 .btn-danger.btn-icon, .btn-danger.btn-icon:hover:not(:disabled) { color: #FFFFFF; }
+/* Button (Doxis DS – Handoff, Buttons/Button): flat fills, no inner ring or light outer border;
+   primary = solid teal, secondary = white with grey border; icon-only = square (sm 36 · md 40 · lg 44 · xl 48) with a 20px icon */
+.btn { box-shadow: 0 1px 2px 0 rgba(10,13,18,0.05); }
+.btn-primary, .btn-danger { border: 1px solid transparent; box-shadow: 0 1px 2px 0 rgba(10,13,18,0.05); }
+.btn-primary { background: #1F7082; border-color: #1F7082; }
+.btn-primary:hover:not(:disabled) { background: #066074; border-color: #066074; }
+.btn-danger { background: #D92D20; border-color: #D92D20; }
+.btn-danger:hover:not(:disabled) { background: #B42318; border-color: #B42318; }
+.btn-icon { padding: 0; justify-content: center; }
+.btn-icon .icon { width: 20px; height: 20px; }
 </style>
 </helmet>
 <div class="app-shell" style="font-family: Inter, system-ui, sans-serif; color: #181D27; background: #FAFAFA; display: flex; flex-direction: column; font-size: 14px; line-height: 20px">
