@@ -1035,7 +1035,9 @@ a.badge.via-base { text-decoration: none; }
 .dep-btn { position: relative; }
 .dep-count { position: absolute; top: -6px; right: -6px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9999px; background: var(--brand); color: #FFFFFF; font-size: 11px; line-height: 18px; font-weight: 600; }
 .dep-mark { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; margin-left: 4px; padding: 0; border: 0; border-radius: 4px; background: var(--brand-50); color: var(--brand); vertical-align: -3px; cursor: pointer; }
-.dep-mark:hover { background: var(--brand-100, #CDE2E6); }
+.dep-mark { background: #E6EFF1; color: #1F7082; }
+.dep-mark:hover { background: #CDDFE3; color: #066074; } /* teal-100, not the purple brand-100 */
+.dep-mark:focus-visible { outline: none; box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #1F7082; }
 .grp-head h3 + .dep-mark { margin-left: 2px; }
 .dep-panel .drawer-body { gap: 16px; }
 .dep-add { align-self: flex-start; }
@@ -1291,7 +1293,7 @@ a.badge.via-base { text-decoration: none; }
 .cd-dd-btn .icon { flex: 0 0 auto; color: var(--fg-tertiary); }
 .cd-dd-btn[aria-expanded="true"] .icon { transform: rotate(180deg); }
 .cd-dd-val { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cd-opt .icon { color: var(--brand-600, #066074); flex: 0 0 auto; }
+.cd-opt .icon { color: #1F7082; flex: 0 0 auto; }
 .cd-none { padding: 10px; font-size: 14px; color: var(--fg-tertiary); }
 
 /* ===== Modals and side panels aligned with the design system Modal (Doxis One.Cloud) =====
