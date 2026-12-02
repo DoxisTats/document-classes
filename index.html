@@ -1027,9 +1027,10 @@ a.badge.via-base { text-decoration: none; }
             </sc-if>
           </div>
           <div class="cl-table" role="grid">
+            <a class="open-class" href="class-editor.html" hidden tabindex="-1" aria-hidden="true"></a>
             <div class="cl-tr cl-head" role="row"><div class="cbcell"><button type="button" class="cb-all" onClick="{{ toggleAll }}" aria-label="Select all shown document classes" aria-pressed="{{ allSelAria }}"><span class="cb-fake {{ allCbCls }}"><sc-if value="{{ allSel }}" hint-placeholder-val="{{ false }}"><svg class="icon" width="12" height="12" aria-hidden="true"><use href="#i-check"></use></svg></sc-if><sc-if value="{{ someSel }}" hint-placeholder-val="{{ false }}"><span class="cb-dash"></span></sc-if></span></button></div><div><button type="button" class="th-sort" onClick="{{ toggleSort }}">Name<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-{{ sortIcon }}"></use></svg></button></div><div>Namespace</div><div>Database</div><div class="num">Assigned descriptors</div><div>ID</div></div>
             <sc-for list="{{ rows }}" as="r" hint-placeholder-count="7">
-              <div class="cl-tr cl-row {{ r.cls }}" role="row" aria-selected="{{ r.selected }}" onClick="{{ r.pick }}">
+              <div class="cl-tr cl-row {{ r.cls }}" role="row" aria-selected="{{ r.selected }}" onClick="{{ r.pick }}" onDoubleClick="{{ r.open }}" title="Double-click to edit">
                 <div class="cbcell"><span class="cb-fake {{ r.cbCls }}"><sc-if value="{{ r.on }}" hint-placeholder-val="{{ false }}"><svg class="icon" width="12" height="12" aria-hidden="true"><use href="#i-check"></use></svg></sc-if></span></div>
                 <div class="nm">{{ r.name }}</div><div>{{ r.ns }}</div><div>{{ r.db }}</div><div class="num">{{ r.count }}</div><div class="mono">{{ r.cid }}</div>
               </div>
@@ -1222,6 +1223,7 @@ class Component extends DCLogic {
         var on = !!(s.sel || {})[c.id];
         return { name: c.name, ns: c.ns, db: c.db, cid: c.cid, count: Object.keys(effective(classes, c)).length,
           on: on, selected: on ? 'true' : 'false', cls: on ? 'selected' : '', cbCls: on ? 'on' : '',
+          open: function (e) { if (e && e.preventDefault) e.preventDefault(); try { window.getSelection && window.getSelection().removeAllRanges(); } catch (x) {} var a = document.querySelector('.open-class'); if (a) a.click(); },
           pick: function () { var n = Object.assign({}, self.st ? self.st().sel : (self.state || {}).sel || {}); if (n[c.id]) delete n[c.id]; else n[c.id] = true; self.setState({ sel: n }); } };
       });
     var selN = rows.filter(function (r) { return r.on; }).length;
