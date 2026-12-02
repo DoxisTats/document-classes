@@ -896,7 +896,13 @@ a.badge.via-base { text-decoration: none; }
 .cl-head .th-sort.on .icon { color: inherit; }
 .cl-head .num .th-sort { margin-left: auto; }
 .cl-tr .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-@media (min-width: 901px) { .cl-tr { grid-template-columns: 52px minmax(180px, 1.3fr) minmax(130px, 0.9fr) 130px 210px minmax(300px, 1.4fr); } }
+@media (min-width: 901px) { .cl-tr { grid-template-columns: 52px minmax(150px, 1.6fr) minmax(120px, 1fr) minmax(120px, 0.8fr) 140px 320px; } }
+/* spacing between columns: number column right-aligned with room before the ID */
+.cl-tr > div { min-width: 0; padding-right: 16px; }
+.cl-tr > .num { padding-right: 32px; }
+.cl-head > .num, .cl-head > div { overflow: visible; }
+.cl-head .th-sort { overflow: visible; text-overflow: clip; }
+.cl-tr > div:last-child { padding-right: 16px; }
 .cl-empty { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 40px 16px; color: var(--fg-secondary); }
 .cl-empty strong { color: var(--fg-primary); }
 .cl-foot { min-height: 56px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 16px; border-top: 1px solid var(--border-subtle); }
