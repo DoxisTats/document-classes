@@ -1469,8 +1469,8 @@ class Component extends DCLogic {
           open: function (e) { if (e && e.preventDefault) e.preventDefault(); try { window.getSelection && window.getSelection().removeAllRanges(); } catch (x) {} var a = document.querySelector('.open-class'); if (a) a.click(); },
           // checkbox: add/remove this row (bulk selection)
           pick: function (e) { if (e && e.stopPropagation) e.stopPropagation(); var n = Object.assign({}, self.st().sel || {}); if (n[c.key]) delete n[c.key]; else n[c.key] = true; self.setState({ sel: n }); },
-          // row click: select only this row (click it again to clear)
-          only: function () { var cur = self.st().sel || {}, keys = Object.keys(cur); self.setState({ sel: keys.length === 1 && cur[c.key] ? {} : (function () { var o = {}; o[c.key] = true; return o; })() }); } };
+          // row click: select only this row (click it again to clear); while several rows are checked (bulk selection) it changes nothing
+          only: function () { var cur = self.st().sel || {}, keys = Object.keys(cur); if (keys.length > 1) return; self.setState({ sel: keys.length === 1 && cur[c.key] ? {} : (function () { var o = {}; o[c.key] = true; return o; })() }); } };
       });
     var size = s.size || 25, pages = Math.max(1, Math.ceil(rows.length / size)), page = Math.min(s.page || 1, pages);
     var pageRows = rows.slice((page - 1) * size, page * size);
