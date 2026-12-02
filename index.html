@@ -934,9 +934,31 @@ a.badge.via-base { text-decoration: none; }
 .cr-panel .err { color: #D92D20; font-size: 14px; }
 .cr-panel .f-hint { font-style: normal; font-size: 14px; color: #717680; margin-top: -12px; }
 .cr-panel .input[aria-invalid="true"] { border-color: #FDA29B; }
+/* Height rules as in the class editor: the app fits the window (min 640px); header fixed; the menu items scroll with
+   "Minimize menu" always visible; the table card fills the rest of the page and only the rows scroll inside it,
+   so search, selection bar, column headers and pagination stay visible */
+.app-shell { height: 100vh; min-height: 640px; overflow: hidden; }
+.app-body { flex: 1 1 auto; min-height: 0; flex-wrap: nowrap !important; }
+.app-nav { min-height: 0; overflow: hidden; }
+.app-nav-items { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.app-nav-foot { flex: 0 0 auto; background: #FFFFFF; }
+.app-main { min-height: 0; overflow-y: auto; }
+.scroll-y { position: relative; }
+main.app-main > .content { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.page-header { flex: 0 0 auto; }
+.cl-card { flex: 1 1 0; min-height: 320px; display: flex; flex-direction: column; overflow: hidden; }
+.cl-card > :not(.cl-table) { flex-shrink: 0; }
+.cl-card > .cl-table { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.cl-table .cl-head { position: sticky; top: 0; z-index: 2; background: #FFFFFF; }
+.app-nav-items::-webkit-scrollbar, .app-main::-webkit-scrollbar, .cl-table::-webkit-scrollbar, .drawer-body::-webkit-scrollbar { width: 12px; height: 12px; }
+.app-nav-items::-webkit-scrollbar-button, .app-main::-webkit-scrollbar-button, .cl-table::-webkit-scrollbar-button, .drawer-body::-webkit-scrollbar-button { display: none; }
+.app-nav-items::-webkit-scrollbar-track, .app-main::-webkit-scrollbar-track, .cl-table::-webkit-scrollbar-track, .drawer-body::-webkit-scrollbar-track { background: transparent; }
+.app-nav-items::-webkit-scrollbar-thumb, .app-main::-webkit-scrollbar-thumb, .cl-table::-webkit-scrollbar-thumb, .drawer-body::-webkit-scrollbar-thumb { background: #C4C7CC; border-radius: 9999px; border: 3px solid transparent; background-clip: padding-box; min-height: 40px; }
+.app-nav-items::-webkit-scrollbar-thumb:hover, .app-main::-webkit-scrollbar-thumb:hover, .cl-table::-webkit-scrollbar-thumb:hover, .drawer-body::-webkit-scrollbar-thumb:hover { background-color: #A4A7AE; }
+@supports not selector(::-webkit-scrollbar) { .app-nav-items, .app-main, .cl-table, .drawer-body { scrollbar-width: thin; scrollbar-color: #C4C7CC transparent; } }
 </style>
 </helmet>
-<div style="font-family: Inter, system-ui, sans-serif; color: #181D27; background: #FAFAFA; min-height: 100vh; display: flex; flex-direction: column; font-size: 14px; line-height: 20px">
+<div class="app-shell" style="font-family: Inter, system-ui, sans-serif; color: #181D27; background: #FAFAFA; display: flex; flex-direction: column; font-size: 14px; line-height: 20px">
 
   <svg aria-hidden="true" width="0" height="0" style="position: absolute; width: 0; height: 0; overflow: hidden">
     <symbol id="i-cube-outline" viewBox="0 0 24 24"><path d="M9.75 20.75L11.22 21.57C11.5 21.73 11.65 21.81 11.8 21.84C11.93 21.86 12.07 21.86 12.2 21.84C12.35 21.81 12.5 21.73 12.78 21.57L14.25 20.75M5.25 18.25L3.83 17.46C3.53 17.29 3.38 17.21 3.27 17.09C3.18 16.98 3.1 16.86 3.06 16.72C3 16.57 3 16.4 3 16.06V14.5M3 9.5V7.94C3 7.6 3 7.43 3.06 7.28C3.1 7.14 3.18 7.02 3.27 6.91C3.38 6.79 3.53 6.71 3.83 6.54L5.25 5.75M9.75 3.25L11.22 2.43C11.5 2.27 11.65 2.19 11.8 2.16C11.93 2.14 12.07 2.14 12.2 2.16C12.35 2.19 12.5 2.27 12.78 2.43L14.25 3.25M18.75 5.75L20.17 6.54C20.47 6.71 20.62 6.79 20.73 6.91C20.82 7.02 20.9 7.14 20.94 7.28C21 7.43 21 7.6 21 7.94V9.5M21 14.5V16.06C21 16.4 21 16.57 20.94 16.72C20.9 16.86 20.82 16.98 20.73 17.09C20.62 17.21 20.47 17.29 20.17 17.46L18.75 18.25M9.75 10.75L12 12M12 12L14.25 10.75M12 12V14.5M3 7L5.25 8.25M18.75 8.25L21 7M12 19.5V22"></path></symbol>
@@ -1026,11 +1048,11 @@ a.badge.via-base { text-decoration: none; }
     </div>
   </header>
 
-  <div style="display: flex; flex-wrap: wrap; flex: 1 1 auto; align-items: stretch">
+  <div class="app-body" style="display: flex; flex-wrap: wrap; flex: 1 1 auto; align-items: stretch">
 
     <!-- Menu (Figma: Menu, 260px) -->
-    <nav aria-label="Main" style="flex: 0 0 260px; box-sizing: border-box; background: #FFFFFF; padding-top: 8px; display: flex; flex-direction: column; justify-content: space-between">
-      <div>
+    <nav aria-label="Main" class="app-nav" style="flex: 0 0 260px; box-sizing: border-box; background: #FFFFFF; padding-top: 8px; display: flex; flex-direction: column; justify-content: space-between">
+      <div class="app-nav-items">
         <sc-for list="{{ navGroups }}" as="grp" hint-placeholder-count="4">
           <div style="display: flex; flex-direction: column; padding: 8px">
             <sc-if value="{{ grp.hasTitle }}" hint-placeholder-val="{{ true }}">
@@ -1052,7 +1074,7 @@ a.badge.via-base { text-decoration: none; }
           </div>
         </sc-for>
       </div>
-      <div style="border-top: 1px solid #F5F5F5; padding: 8px">
+      <div class="app-nav-foot" style="border-top: 1px solid #F5F5F5; padding: 8px">
         <div style="padding: 2px 0">
           <a href="#" style="height: 32px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 6px; color: #414651; text-decoration: none; font-weight: 500">
             <svg aria-hidden="true" width="20" height="20" fill="none" stroke="#717680" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-layout-left"></use></svg>Minimize menu
@@ -1063,7 +1085,7 @@ a.badge.via-base { text-decoration: none; }
 
 
     <!-- Main container -->
-    <main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <main class="app-main" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
       <div class="page-header">
         <div class="page-title">
           <h1>Document classes</h1>
@@ -1091,7 +1113,7 @@ a.badge.via-base { text-decoration: none; }
               <span class="sel"><strong>{{ rowCount }}</strong> document classes</span>
             </sc-if>
           </div>
-          <div class="cl-table" role="grid">
+          <div class="cl-table scroll-y" role="grid">
             <a class="open-class" href="class-editor.html" hidden tabindex="-1" aria-hidden="true"></a>
             <div class="cl-tr cl-head" role="row"><div class="cbcell"><button type="button" class="cb-all" onClick="{{ toggleAll }}" aria-label="Select all shown document classes" aria-pressed="{{ allSelAria }}"><span class="cb-fake {{ allCbCls }}"><sc-if value="{{ allSel }}" hint-placeholder-val="{{ false }}"><svg class="icon" width="12" height="12" aria-hidden="true"><use href="#i-check"></use></svg></sc-if><sc-if value="{{ someSel }}" hint-placeholder-val="{{ false }}"><span class="cb-dash"></span></sc-if></span></button></div><div><button type="button" class="th-sort {{ sortCls.name }}" onClick="{{ sortBy.name }}" aria-sort="{{ sortAria.name }}">Name<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-{{ sortIco.name }}"></use></svg></button></div><div><button type="button" class="th-sort {{ sortCls.ns }}" onClick="{{ sortBy.ns }}" aria-sort="{{ sortAria.ns }}">Namespace<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-{{ sortIco.ns }}"></use></svg></button></div><div><button type="button" class="th-sort {{ sortCls.db }}" onClick="{{ sortBy.db }}" aria-sort="{{ sortAria.db }}">Database<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-{{ sortIco.db }}"></use></svg></button></div><div class="num"><button type="button" class="th-sort {{ sortCls.count }}" onClick="{{ sortBy.count }}" aria-sort="{{ sortAria.count }}">Assigned descriptors<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-{{ sortIco.count }}"></use></svg></button></div><div><button type="button" class="th-sort {{ sortCls.cid }}" onClick="{{ sortBy.cid }}" aria-sort="{{ sortAria.cid }}">ID<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-{{ sortIco.cid }}"></use></svg></button></div></div>
             <sc-for list="{{ pageRows }}" as="r" hint-placeholder-count="7">
