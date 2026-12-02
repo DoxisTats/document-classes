@@ -1261,6 +1261,10 @@ a.badge.via-base { text-decoration: none; }
 .btn .spin { width: 20px; height: 20px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; opacity: .7; animation: btnspin .8s linear infinite; }
 @keyframes btnspin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .btn .spin { animation-duration: 2.4s; } .btn { transition: none; } }
+/* primary icon-only (e.g. + Create): white icon on teal in every state except disabled */
+.btn-primary.btn-icon, .btn-primary.btn-icon:hover:not(:disabled) { color: #FFFFFF; }
+.btn-primary.btn-icon:disabled { color: #A4A7AE; }
+.btn-danger.btn-icon, .btn-danger.btn-icon:hover:not(:disabled) { color: #FFFFFF; }
 
 /* Create descriptor panel */
 .cd-panel .cd-row { display: grid; grid-template-columns: minmax(0, 1fr) 140px; gap: 16px; }

@@ -959,6 +959,55 @@ main.app-main > .content { flex: 1 1 auto; min-height: 0; display: flex; flex-di
 /* sort icons as in Business Studio: thin, light grey; ascending = up arrow, unsorted = down/up pair with one-sided heads */
 .cl-head .th-sort { gap: 6px; white-space: nowrap; }
 .cl-head .th-sort .icon, .cl-head .th-sort.on .icon { width: 16px; height: 16px; color: #A4A7AE; stroke-width: 1.6; }
+/* ===== Buttons – Doxis button styles (Button.pdf): primary, secondary, tertiary, link color, link gray;
+   states default / hover / focus / disabled / loading; sizes sm 36 · md 40 · lg 44 · xl 48 ===== */
+.btn { height: 40px; padding: 10px 14px; border-radius: 8px; border: 1px solid #D5D7DA; background: #FFFFFF; color: #414651; font-size: 14px; line-height: 20px; font-weight: 600;
+  box-shadow: 0 1px 2px 0 rgba(10,13,18,0.05), inset 0 -2px 0 0 rgba(10,13,18,0.05); transition: background-color .12s, color .12s, box-shadow .12s; }
+.btn:hover:not(:disabled) { background: #FAFAFA; color: #252B37; }
+.btn:focus-visible { outline: none; box-shadow: 0 1px 2px 0 rgba(10,13,18,0.05), 0 0 0 2px #FFFFFF, 0 0 0 4px #1F7082; }
+.btn:disabled, .btn[disabled] { background: #FFFFFF; border-color: #E9EAEB; color: #A4A7AE; box-shadow: 0 1px 2px 0 rgba(10,13,18,0.05); cursor: not-allowed; opacity: 1; }
+.btn .icon { color: currentColor; }
+/* primary */
+.btn-primary { background: #1F7082; border: 2px solid rgba(255,255,255,0.12); color: #FFFFFF; box-shadow: 0 1px 2px 0 rgba(10,13,18,0.05), inset 0 -2px 0 0 rgba(10,13,18,0.05), inset 0 0 0 1px rgba(10,13,18,0.18); }
+.btn-primary:hover:not(:disabled) { background: #066074; color: #FFFFFF; }
+.btn-primary:focus-visible { box-shadow: 0 1px 2px 0 rgba(10,13,18,0.05), 0 0 0 2px #FFFFFF, 0 0 0 4px #1F7082; }
+.btn-primary:disabled, .btn-primary[disabled] { background: #F5F5F5; border: 1px solid #E9EAEB; color: #A4A7AE; box-shadow: 0 1px 2px 0 rgba(10,13,18,0.05); opacity: 1; }
+/* destructive keeps the primary shape in red */
+.btn-danger { background: #D92D20; border: 2px solid rgba(255,255,255,0.12); color: #FFFFFF; }
+.btn-danger:hover:not(:disabled) { background: #B42318; color: #FFFFFF; }
+.btn-danger:focus-visible { box-shadow: 0 1px 2px 0 rgba(10,13,18,0.05), 0 0 0 2px #FFFFFF, 0 0 0 4px #D92D20; }
+/* tertiary: no border or fill until hover */
+.btn-tertiary { border-color: transparent; background: transparent; box-shadow: none; color: #535862; }
+.btn-tertiary:hover:not(:disabled) { background: #FAFAFA; color: #414651; }
+.btn-tertiary:focus-visible { box-shadow: 0 0 0 2px #1F7082; }
+.btn-tertiary:disabled { border-color: transparent; background: transparent; box-shadow: none; }
+/* icon-only: square, same states as secondary */
+.btn-icon { width: 40px; padding: 10px; color: #717680; }
+.btn-icon:hover:not(:disabled) { color: #414651; }
+.btn-icon:disabled { color: #D5D7DA; }
+/* sizes */
+.btn-sm { height: 36px; padding: 8px 12px; font-size: 14px; line-height: 20px; }
+.btn-sm.btn-icon { width: 36px; padding: 8px; }
+.btn-lg { height: 44px; padding: 10px 16px; font-size: 16px; line-height: 24px; }
+.btn-xl { height: 48px; padding: 12px 18px; font-size: 16px; line-height: 24px; }
+/* link color / link gray */
+.link-btn, .sel-act, .where-list .where, .more-item { border-radius: 6px; }
+.link-btn { color: #066074; font-weight: 600; text-underline-offset: 3px; }
+.link-btn:hover:not(:disabled) { color: #075365; text-decoration: underline; }
+.link-btn.gray { color: #535862; }
+.link-btn.gray:hover:not(:disabled) { color: #414651; }
+.link-btn:focus-visible, .sel-act:focus-visible { outline: none; box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #1F7082; }
+.link-btn:disabled, .sel-act:disabled { color: #A4A7AE; text-decoration: none; cursor: not-allowed; }
+.sel-act:hover:not(:disabled) { color: #075365; text-decoration: underline; text-underline-offset: 3px; }
+/* loading: spinner instead of the leading icon, label "Saving…" */
+.btn.is-loading { pointer-events: none; }
+.btn .spin { width: 20px; height: 20px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; opacity: .7; animation: btnspin .8s linear infinite; }
+@keyframes btnspin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .btn .spin { animation-duration: 2.4s; } .btn { transition: none; } }
+/* primary icon-only (e.g. + Create): white icon on teal in every state except disabled */
+.btn-primary.btn-icon, .btn-primary.btn-icon:hover:not(:disabled) { color: #FFFFFF; }
+.btn-primary.btn-icon:disabled { color: #A4A7AE; }
+.btn-danger.btn-icon, .btn-danger.btn-icon:hover:not(:disabled) { color: #FFFFFF; }
 </style>
 </helmet>
 <div class="app-shell" style="font-family: Inter, system-ui, sans-serif; color: #181D27; background: #FAFAFA; display: flex; flex-direction: column; font-size: 14px; line-height: 20px">
