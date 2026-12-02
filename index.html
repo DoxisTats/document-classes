@@ -863,6 +863,16 @@ a.badge.via-base { text-decoration: none; }
 .show-toggle.is-active { background: var(--brand-50); border-color: var(--brand-200); color: var(--brand-dark); }
 .show-toggle.is-active .icon { color: var(--brand); }
 
+.bulk { gap: 24px; background: #FAFAFA; }
+.bulk .sel { display: flex; gap: 4px; color: #066074; }
+/* selection actions as in Agent jobs: teal icon + label, right-aligned, no button frame */
+.sel-act { display: flex; align-items: center; gap: 4px; border: 0; border-radius: 6px; background: transparent; padding: 0; color: #066074; font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: none; cursor: pointer; }
+.sel-act:hover { color: #075365; text-decoration: underline; text-underline-offset: 3px; }
+.sel-act:focus-visible { outline: none; box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #1F7082; }
+.cl-tr { min-height: 40px; }
+.cb-all { border: 0; background: transparent; padding: 0; display: inline-flex; cursor: pointer; border-radius: 4px; }
+.cb-all:focus-visible { outline: none; box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #1F7082; }
+.cb-dash { width: 8px; height: 2px; border-radius: 1px; background: currentColor; }
 </style>
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #181D27; background: #FAFAFA; min-height: 100vh; display: flex; flex-direction: column; font-size: 14px; line-height: 20px">
@@ -1008,15 +1018,16 @@ a.badge.via-base { text-decoration: none; }
           </div>
           <div class="bulk">
             <sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}">
-              <span class="sel"><strong>1</strong> item selected</span>
-              <a class="btn btn-sm" href="class-editor.html"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-edit-02"></use></svg>Edit</a>
+              <span class="sel"><strong>{{ selCount }}</strong> {{ selNoun }} selected</span>
+              <span class="bulk-spacer"></span>
+              <sc-if value="{{ oneSel }}" hint-placeholder-val="{{ true }}"><a class="sel-act" href="class-editor.html"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-edit-02"></use></svg>Edit</a></sc-if>
             </sc-if>
             <sc-if value="{{ noSel }}" hint-placeholder-val="{{ true }}">
               <span class="sel"><strong>{{ rowCount }}</strong> document classes</span>
             </sc-if>
           </div>
           <div class="cl-table" role="grid">
-            <div class="cl-tr cl-head" role="row"><div></div><div><button type="button" class="th-sort" onClick="{{ toggleSort }}">Name<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-{{ sortIcon }}"></use></svg></button></div><div>Namespace</div><div>Database</div><div class="num">Assigned descriptors</div><div>ID</div></div>
+            <div class="cl-tr cl-head" role="row"><div class="cbcell"><button type="button" class="cb-all" onClick="{{ toggleAll }}" aria-label="Select all shown document classes" aria-pressed="{{ allSelAria }}"><span class="cb-fake {{ allCbCls }}"><sc-if value="{{ allSel }}" hint-placeholder-val="{{ false }}"><svg class="icon" width="12" height="12" aria-hidden="true"><use href="#i-check"></use></svg></sc-if><sc-if value="{{ someSel }}" hint-placeholder-val="{{ false }}"><span class="cb-dash"></span></sc-if></span></button></div><div><button type="button" class="th-sort" onClick="{{ toggleSort }}">Name<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-{{ sortIcon }}"></use></svg></button></div><div>Namespace</div><div>Database</div><div class="num">Assigned descriptors</div><div>ID</div></div>
             <sc-for list="{{ rows }}" as="r" hint-placeholder-count="7">
               <div class="cl-tr cl-row {{ r.cls }}" role="row" aria-selected="{{ r.selected }}" onClick="{{ r.pick }}">
                 <div class="cbcell"><span class="cb-fake {{ r.cbCls }}"><sc-if value="{{ r.on }}" hint-placeholder-val="{{ false }}"><svg class="icon" width="12" height="12" aria-hidden="true"><use href="#i-check"></use></svg></sc-if></span></div>
@@ -1203,20 +1214,24 @@ function typeLine(d) { return d.type + (d.multi ? ' (' + d.multi.toLowerCase() +
 class Component extends DCLogic {
   renderVals() {
     var self = this;
-    var s = Object.assign({ q: '', sel: null, sort: 1, open: { 'Data model': true, Jobs: false } }, this.state || {});
+    var s = Object.assign({ q: '', sel: {}, sort: 1, open: { 'Data model': true, Jobs: false } }, this.state || {});
     var classes = initClasses();
     var rows = classes.filter(function (c) { return matchesAll(s.q, [c.name, c.ns, c.db, c.cid]); })
       .sort(function (a, b) { return cmp(a.name, b.name) * s.sort; })
       .map(function (c) {
-        var on = c.id === s.sel;
+        var on = !!(s.sel || {})[c.id];
         return { name: c.name, ns: c.ns, db: c.db, cid: c.cid, count: Object.keys(effective(classes, c)).length,
           on: on, selected: on ? 'true' : 'false', cls: on ? 'selected' : '', cbCls: on ? 'on' : '',
-          pick: function () { self.setState({ sel: on ? null : c.id }); } };
+          pick: function () { var n = Object.assign({}, self.st ? self.st().sel : (self.state || {}).sel || {}); if (n[c.id]) delete n[c.id]; else n[c.id] = true; self.setState({ sel: n }); } };
       });
+    var selN = rows.filter(function (r) { return r.on; }).length;
     return {
       navGroups: navGroups(self, Object.assign({}, s, { open: s.open }), 'Document classes'),
       q: s.q, hasQ: !!s.q, onQ: function (e) { self.setState({ q: e.target.value }); }, clearQ: function () { self.setState({ q: '' }); },
-      hasSel: s.sel != null, noSel: s.sel == null, rowCount: rows.length, rows: rows,
+      hasSel: selN > 0, noSel: selN === 0, selCount: selN, selNoun: selN === 1 ? 'item' : 'items', oneSel: selN === 1, rowCount: rows.length, rows: rows,
+      allSel: rows.length > 0 && rows.every(function (r) { return r.on; }), someSel: selN > 0 && !rows.every(function (r) { return r.on; }),
+      allCbCls: selN > 0 ? 'on' : '', allSelAria: rows.length > 0 && rows.every(function (r) { return r.on; }) ? 'true' : 'false',
+      toggleAll: function () { var all = rows.length > 0 && rows.every(function (r) { return r.on; }); var n = {}; if (!all) classes.forEach(function (c) { if (rows.some(function (r) { return r.cid === c.cid; })) n[c.id] = true; }); self.setState({ sel: n }); },
       sortIcon: s.sort > 0 ? 'arrow-down' : 'arrow-up', toggleSort: function () { self.setState({ sort: -s.sort }); }
     };
   }
