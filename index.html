@@ -1018,6 +1018,14 @@ main.app-main > .content { flex: 1 1 auto; min-height: 0; display: flex; flex-di
 .btn-danger:hover:not(:disabled) { background: #B42318; border-color: #B42318; }
 .btn-icon { padding: 0; justify-content: center; }
 .btn-icon .icon { width: 20px; height: 20px; }
+/* Primary per DS inspection (sm / Primary / Default, icon only): #1F7082 fill, radius 8, 2px border = white gradient 12% → 0%
+   (top to bottom) over the fill; icon-only sm 36×36, padding 8, 20px icon (artwork 16.67, stroke 1.67) in #9BBFC7 */
+.btn-primary { border: 2px solid transparent; background: linear-gradient(#1F7082, #1F7082) padding-box, linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0)) border-box, #1F7082 border-box; }
+.btn-primary:hover:not(:disabled) { border-color: transparent; background: linear-gradient(#066074, #066074) padding-box, linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0)) border-box, #066074 border-box; }
+.btn-primary:disabled, .btn-primary[disabled] { background: #F5F5F5; border: 1px solid #E9EAEB; }
+.btn-primary.btn-icon, .btn-primary.btn-icon:hover:not(:disabled) { color: #9BBFC7; }
+.btn-primary.btn-icon:disabled { color: #A4A7AE; }
+.btn-icon.btn-sm, .btn-icon.cl-add { width: 36px; height: 36px; padding: 8px; border-radius: 8px; }
 </style>
 </helmet>
 <div class="app-shell" style="font-family: Inter, system-ui, sans-serif; color: #181D27; background: #FAFAFA; display: flex; flex-direction: column; font-size: 14px; line-height: 20px">
@@ -1164,7 +1172,7 @@ main.app-main > .content { flex: 1 1 auto; min-height: 0; display: flex; flex-di
               <sc-if value="{{ hasQ }}" hint-placeholder-val="{{ false }}"><button type="button" class="clear-x" onClick="{{ clearQ }}" aria-label="Clear search" title="Clear"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-x-close"></use></svg></button></sc-if>
             </label>
             <span class="tb-spacer"></span>
-            <button type="button" class="btn btn-primary btn-icon cl-add" onClick="{{ openCreate }}" aria-label="Create document class" title="Create document class"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+            <button type="button" class="btn btn-primary btn-icon btn-sm cl-add" onClick="{{ openCreate }}" aria-label="Create document class" title="Create document class"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-plus"></use></svg></button>
           </div>
           <div class="bulk">
             <sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}">
