@@ -873,7 +873,7 @@ a.badge.via-base { text-decoration: none; }
 .cb-all { border: 0; background: transparent; padding: 0; display: inline-flex; cursor: pointer; border-radius: 4px; }
 .cb-all:focus-visible { outline: none; box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #1F7082; }
 .cb-dash { width: 8px; height: 2px; border-radius: 1px; background: currentColor; }
-.cl-row { cursor: default; }
+.cl-row { cursor: pointer; }
 /* modal as in the design system Modal (same as the class editor) */
 .overlay { background: rgba(0,0,0,0.35); }
 .modal { width: 480px; }
@@ -1195,7 +1195,7 @@ main.app-main > .content { flex: 1 1 auto; min-height: 0; display: flex; flex-di
             <a class="open-class" href="class-editor.html" hidden tabindex="-1" aria-hidden="true"></a>
             <div class="cl-tr cl-head" role="row"><div class="cbcell"><button type="button" class="cb-all" onClick="{{ toggleAll }}" aria-label="Select all shown document classes" aria-pressed="{{ allSelAria }}"><span class="cb-fake {{ allCbCls }}"><sc-if value="{{ allSel }}" hint-placeholder-val="{{ false }}"><svg class="icon" width="12" height="12" aria-hidden="true"><use href="#i-check"></use></svg></sc-if><sc-if value="{{ someSel }}" hint-placeholder-val="{{ false }}"><span class="cb-dash"></span></sc-if></span></button></div><div><button type="button" class="th-sort {{ sortCls.name }}" onClick="{{ sortBy.name }}" aria-sort="{{ sortAria.name }}">Name<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-{{ sortIco.name }}"></use></svg></button></div><div><button type="button" class="th-sort {{ sortCls.ns }}" onClick="{{ sortBy.ns }}" aria-sort="{{ sortAria.ns }}">Namespace<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-{{ sortIco.ns }}"></use></svg></button></div><div><button type="button" class="th-sort {{ sortCls.db }}" onClick="{{ sortBy.db }}" aria-sort="{{ sortAria.db }}">Database<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-{{ sortIco.db }}"></use></svg></button></div><div class="num"><button type="button" class="th-sort {{ sortCls.count }}" onClick="{{ sortBy.count }}" aria-sort="{{ sortAria.count }}">Descriptors<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-{{ sortIco.count }}"></use></svg></button></div><div><button type="button" class="th-sort {{ sortCls.cid }}" onClick="{{ sortBy.cid }}" aria-sort="{{ sortAria.cid }}">ID<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-{{ sortIco.cid }}"></use></svg></button></div></div>
             <sc-for list="{{ pageRows }}" as="r" hint-placeholder-count="7">
-              <div class="cl-tr cl-row {{ r.cls }}" role="row" aria-selected="{{ r.selected }}" onDoubleClick="{{ r.open }}" title="Double-click to edit">
+              <div class="cl-tr cl-row {{ r.cls }}" role="row" aria-selected="{{ r.selected }}" onClick="{{ r.only }}" onDoubleClick="{{ r.open }}" title="Double-click to edit">
                 <div class="cbcell"><button type="button" class="cb-all" onClick="{{ r.pick }}" onDoubleClick="{{ r.stop }}" aria-label="Select {{ r.name }}" aria-pressed="{{ r.selected }}"><span class="cb-fake {{ r.cbCls }}"><sc-if value="{{ r.on }}" hint-placeholder-val="{{ false }}"><svg class="icon" width="12" height="12" aria-hidden="true"><use href="#i-check"></use></svg></sc-if></span></button></div>
                 <div class="nm">{{ r.name }}</div><div>{{ r.ns }}</div><div>{{ r.db }}</div><div class="num">{{ r.count }}</div><div class="mono">{{ r.cid }}</div>
               </div>
@@ -1467,7 +1467,10 @@ class Component extends DCLogic {
           on: on, selected: on ? 'true' : 'false', cls: on ? 'selected' : '', cbCls: on ? 'on' : '',
           stop: function (e) { if (e && e.stopPropagation) e.stopPropagation(); },
           open: function (e) { if (e && e.preventDefault) e.preventDefault(); try { window.getSelection && window.getSelection().removeAllRanges(); } catch (x) {} var a = document.querySelector('.open-class'); if (a) a.click(); },
-          pick: function () { var n = Object.assign({}, self.st().sel || {}); if (n[c.key]) delete n[c.key]; else n[c.key] = true; self.setState({ sel: n }); } };
+          // checkbox: add/remove this row (bulk selection)
+          pick: function (e) { if (e && e.stopPropagation) e.stopPropagation(); var n = Object.assign({}, self.st().sel || {}); if (n[c.key]) delete n[c.key]; else n[c.key] = true; self.setState({ sel: n }); },
+          // row click: select only this row (click it again to clear)
+          only: function () { var cur = self.st().sel || {}, keys = Object.keys(cur); self.setState({ sel: keys.length === 1 && cur[c.key] ? {} : (function () { var o = {}; o[c.key] = true; return o; })() }); } };
       });
     var size = s.size || 25, pages = Math.max(1, Math.ceil(rows.length / size)), page = Math.min(s.page || 1, pages);
     var pageRows = rows.slice((page - 1) * size, page * size);
