@@ -871,6 +871,20 @@ a.badge.via-base { text-decoration: none; }
 .cb-all { border: 0; background: transparent; padding: 0; display: inline-flex; cursor: pointer; border-radius: 4px; }
 .cb-all:focus-visible { outline: none; box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #1F7082; }
 .cb-dash { width: 8px; height: 2px; border-radius: 1px; background: currentColor; }
+.cl-row { cursor: default; }
+/* modal as in the design system Modal (same as the class editor) */
+.overlay { background: rgba(0,0,0,0.35); }
+.modal { width: 480px; }
+.modal-body { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 16px; row-gap: 0; align-items: start; padding: 24px 24px 0; }
+.modal-body > div:nth-child(2) { padding-right: 32px; }
+.modal .featured { width: 48px; height: 48px; box-sizing: border-box; border: 8px solid #E6EFF1; outline: 1px solid #CDDFE3; background: #E6EFF1; color: #0F4A5A; }
+.modal .featured.danger { border-color: #FEF3F2; outline-color: #FECDCA; background: #FEE4E2; color: #D92D20; }
+.modal h2 { margin: 0; font-size: 18px; line-height: 28px; font-weight: 600; color: #181D27; }
+.modal p { margin: 4px 0 0; font-size: 14px; line-height: 20px; color: #535862; }
+.modal .close { top: 20px; right: 20px; width: 28px; height: 28px; padding: 5px; border-radius: 4px; color: #A4A7AE; align-items: center; justify-content: center; }
+.modal-foot { justify-content: flex-end; padding: 24px; }
+.modal-foot .btn { flex: 0 0 auto; }
+@media (max-width: 480px) { .modal-foot .btn { flex: 1 1 auto; } }
 </style>
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #181D27; background: #FAFAFA; min-height: 100vh; display: flex; flex-direction: column; font-size: 14px; line-height: 20px">
@@ -1019,6 +1033,7 @@ a.badge.via-base { text-decoration: none; }
               <span class="sel"><strong>{{ selCount }}</strong> {{ selNoun }} selected</span>
               <span class="bulk-spacer"></span>
               <sc-if value="{{ oneSel }}" hint-placeholder-val="{{ true }}"><a class="sel-act" href="Class-editor.dc.html"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-edit-02"></use></svg>Edit</a></sc-if>
+              <button type="button" class="sel-act" onClick="{{ askDelete }}"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-trash-01"></use></svg>Delete</button>
             </sc-if>
             <sc-if value="{{ noSel }}" hint-placeholder-val="{{ true }}">
               <span class="sel"><strong>{{ rowCount }}</strong> document classes</span>
@@ -1028,8 +1043,8 @@ a.badge.via-base { text-decoration: none; }
             <a class="open-class" href="Class-editor.dc.html" hidden tabindex="-1" aria-hidden="true"></a>
             <div class="cl-tr cl-head" role="row"><div class="cbcell"><button type="button" class="cb-all" onClick="{{ toggleAll }}" aria-label="Select all shown document classes" aria-pressed="{{ allSelAria }}"><span class="cb-fake {{ allCbCls }}"><sc-if value="{{ allSel }}" hint-placeholder-val="{{ false }}"><svg class="icon" width="12" height="12" aria-hidden="true"><use href="#i-check"></use></svg></sc-if><sc-if value="{{ someSel }}" hint-placeholder-val="{{ false }}"><span class="cb-dash"></span></sc-if></span></button></div><div><button type="button" class="th-sort" onClick="{{ toggleSort }}">Name<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-{{ sortIcon }}"></use></svg></button></div><div>Namespace</div><div>Database</div><div class="num">Assigned descriptors</div><div>ID</div></div>
             <sc-for list="{{ rows }}" as="r" hint-placeholder-count="7">
-              <div class="cl-tr cl-row {{ r.cls }}" role="row" aria-selected="{{ r.selected }}" onClick="{{ r.pick }}" onDoubleClick="{{ r.open }}" title="Double-click to edit">
-                <div class="cbcell"><span class="cb-fake {{ r.cbCls }}"><sc-if value="{{ r.on }}" hint-placeholder-val="{{ false }}"><svg class="icon" width="12" height="12" aria-hidden="true"><use href="#i-check"></use></svg></sc-if></span></div>
+              <div class="cl-tr cl-row {{ r.cls }}" role="row" aria-selected="{{ r.selected }}" onDoubleClick="{{ r.open }}" title="Double-click to edit">
+                <div class="cbcell"><button type="button" class="cb-all" onClick="{{ r.pick }}" onDoubleClick="{{ r.stop }}" aria-label="Select {{ r.name }}" aria-pressed="{{ r.selected }}"><span class="cb-fake {{ r.cbCls }}"><sc-if value="{{ r.on }}" hint-placeholder-val="{{ false }}"><svg class="icon" width="12" height="12" aria-hidden="true"><use href="#i-check"></use></svg></sc-if></span></button></div>
                 <div class="nm">{{ r.name }}</div><div>{{ r.ns }}</div><div>{{ r.db }}</div><div class="num">{{ r.count }}</div><div class="mono">{{ r.cid }}</div>
               </div>
             </sc-for>
@@ -1039,6 +1054,29 @@ a.badge.via-base { text-decoration: none; }
     </main>
   </div>
 
+  <sc-if value="{{ delOpen }}" hint-placeholder-val="{{ false }}">
+    <button type="button" class="overlay" tabindex="-1" aria-label="Close dialog" onClick="{{ cancelDelete }}"></button>
+    <div class="modal-wrap"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="del-title" onKeyDown="{{ delKey }}">
+      <div class="modal-body">
+        <div class="featured danger"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-trash-01"></use></svg></div>
+        <div><h2 id="del-title">{{ delTitle }}</h2><p>{{ delText }}</p></div>
+        <button type="button" class="close" onClick="{{ cancelDelete }}" aria-label="Close"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-x-close"></use></svg></button>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" onClick="{{ cancelDelete }}">Cancel</button>
+        <button type="button" class="btn btn-danger" onClick="{{ confirmDelete }}">Delete</button>
+      </div>
+    </div></div>
+  </sc-if>
+
+  <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+    <div class="toast" role="status"><svg class="icon ok" width="20" height="20" aria-hidden="true"><use href="#i-check-circle"></use></svg>
+      <div class="body"><strong>{{ toastTitle }}</strong>
+        <div class="acts"><button type="button" class="link-btn gray" onClick="{{ dismissToast }}">Dismiss</button></div>
+      </div>
+      <button type="button" class="close" onClick="{{ dismissToast }}" aria-label="Close"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-x-close"></use></svg></button>
+    </div>
+  </sc-if>
 </div>
 </x-dc>
 
@@ -1213,18 +1251,27 @@ function typeLine(d) { return d.type + (d.multi ? ' (' + d.multi.toLowerCase() +
 class Component extends DCLogic {
   renderVals() {
     var self = this;
-    var s = Object.assign({ q: '', sel: {}, sort: 1, open: { 'Data model': true, Jobs: false } }, this.state || {});
+    var s = Object.assign({ q: '', sel: {}, gone: {}, del: null, toast: null, sort: 1, open: { 'Data model': true, Jobs: false } }, this.state || {});
     var classes = initClasses();
-    var rows = classes.filter(function (c) { return matchesAll(s.q, [c.name, c.ns, c.db, c.cid]); })
+    var rows = classes.filter(function (c) { return !s.gone[c.id] && matchesAll(s.q, [c.name, c.ns, c.db, c.cid]); })
       .sort(function (a, b) { return cmp(a.name, b.name) * s.sort; })
       .map(function (c) {
         var on = !!(s.sel || {})[c.id];
         return { name: c.name, ns: c.ns, db: c.db, cid: c.cid, count: Object.keys(effective(classes, c)).length,
           on: on, selected: on ? 'true' : 'false', cls: on ? 'selected' : '', cbCls: on ? 'on' : '',
+          stop: function (e) { if (e && e.stopPropagation) e.stopPropagation(); },
           open: function (e) { if (e && e.preventDefault) e.preventDefault(); try { window.getSelection && window.getSelection().removeAllRanges(); } catch (x) {} var a = document.querySelector('.open-class'); if (a) a.click(); },
           pick: function () { var n = Object.assign({}, self.st ? self.st().sel : (self.state || {}).sel || {}); if (n[c.id]) delete n[c.id]; else n[c.id] = true; self.setState({ sel: n }); } };
       });
     var selN = rows.filter(function (r) { return r.on; }).length;
+    var selNames = rows.filter(function (r) { return r.on; }).map(function (r) { return r.name; });
+    var closeDel = function () { self.setState({ del: null }); };
+    var doDelete = function () {
+      var cur = self.st(), ids = (cur.del || {}).ids || [], g = Object.assign({}, cur.gone || {}), n = ids.length, nm = (cur.del || {}).name;
+      ids.forEach(function (id) { g[id] = true; });
+      clearTimeout(self._tt); self._tt = setTimeout(function () { self.setState({ toast: null }); }, 8000);
+      self.setState({ gone: g, sel: {}, del: null, toast: { title: n === 1 ? 'Document class “' + nm + '” deleted' : n + ' document classes deleted' } });
+    };
     return {
       navGroups: navGroups(self, Object.assign({}, s, { open: s.open }), 'Document classes'),
       q: s.q, hasQ: !!s.q, onQ: function (e) { self.setState({ q: e.target.value }); }, clearQ: function () { self.setState({ q: '' }); },
@@ -1232,6 +1279,12 @@ class Component extends DCLogic {
       allSel: rows.length > 0 && rows.every(function (r) { return r.on; }), someSel: selN > 0 && !rows.every(function (r) { return r.on; }),
       allCbCls: selN > 0 ? 'on' : '', allSelAria: rows.length > 0 && rows.every(function (r) { return r.on; }) ? 'true' : 'false',
       toggleAll: function () { var all = rows.length > 0 && rows.every(function (r) { return r.on; }); var n = {}; if (!all) classes.forEach(function (c) { if (rows.some(function (r) { return r.cid === c.cid; })) n[c.id] = true; }); self.setState({ sel: n }); },
+      askDelete: function () { var ids = classes.filter(function (c) { return (self.st().sel || {})[c.id] && !(self.st().gone || {})[c.id]; }).map(function (c) { return c.id; }); if (ids.length) self.setState({ del: { ids: ids, name: selNames[0] } }); },
+      delOpen: !!s.del, cancelDelete: closeDel, confirmDelete: doDelete,
+      delTitle: !s.del ? '' : s.del.ids.length === 1 ? 'Delete document class “' + s.del.name + '”?' : 'Delete ' + s.del.ids.length + ' document classes?',
+      delText: !s.del ? '' : (s.del.ids.length === 1 ? 'It' : 'They') + ' can only be deleted if not in use. This can’t be undone.',
+      delKey: function (e) { if (e.key === 'Escape') closeDel(); },
+      hasToast: !!s.toast, toastTitle: s.toast ? s.toast.title : '', dismissToast: function () { self.setState({ toast: null }); },
       sortIcon: s.sort > 0 ? 'arrow-down' : 'arrow-up', toggleSort: function () { self.setState({ sort: -s.sort }); }
     };
   }
