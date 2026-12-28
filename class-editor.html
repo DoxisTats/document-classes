@@ -1551,7 +1551,7 @@ a.badge.via-base { text-decoration: none; }
                   <button type="button" class="btn btn-icon dep-btn" onClick="{{ openDeps }}" aria-label="Dependencies of {{ dlgName }}" title="Dependencies"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-dependencies"></use></svg></button>
                   <button type="button" class="btn btn-icon" onClick="{{ delDlg }}" disabled="{{ cantDelDlg }}" aria-label="Delete dialog definition {{ dlgName }}" title="{{ delDlgTitle }}"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-trash-01"></use></svg></button>
                 </div>
-                <button type="button" class="btn" onClick="{{ newDlg }}"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-plus"></use></svg>Dialog definition</button>
+                <button type="button" class="btn" onClick="{{ newDlg }}" aria-label="Add dialog definition"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-plus"></use></svg>Dialog</button>
               </div>
               <sc-if value="{{ editable }}" hint-placeholder-val="{{ true }}">
                 <div class="de-hint"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-columns-03"></use></svg><span>Drop a descriptor on a field to place it beside, or on <strong>New row</strong>. The arrows move a field beside the one above or below, then onto its own row.</span></div>
