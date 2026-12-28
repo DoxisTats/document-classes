@@ -1025,6 +1025,11 @@ a.badge.via-base { text-decoration: none; }
 .dlg-acts { gap: 4px; margin-left: auto; }
 .dlg-acts .btn-icon:disabled { cursor: not-allowed; }
 .dlg-acts .btn-icon:disabled:hover { background: #FFFFFF; }
+/* Tertiary icon buttons (Edit, Dependencies, Delete of the selected dialog): no border, no shadow */
+.dlg-acts .btn.btn-icon { border-color: transparent; background: transparent; box-shadow: none; color: #717680; }
+.dlg-acts .btn.btn-icon:hover:not(:disabled) { background: #FAFAFA; color: #414651; }
+.dlg-acts .btn.btn-icon:focus-visible { outline: none; box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #1F7082; }
+.dlg-acts .btn.btn-icon:disabled, .dlg-acts .btn.btn-icon:disabled:hover { background: transparent; color: #D5D7DA; }
 .dp-panel .drawer-body { gap: 24px; }
 .dp-panel .fsec + .fsec { padding-top: 24px; border-top: 1px solid var(--border-subtle); }
 .dp-panel .select.is-set, .dp-panel .select.has-val { color: var(--fg-primary); }
@@ -1547,9 +1552,9 @@ a.badge.via-base { text-decoration: none; }
                 <div class="tabs dlg-measure" aria-hidden="true"><sc-for list="{{ dlgAllLabels }}" as="l" hint-placeholder-count="2"><span class="tab">{{ l }}</span></sc-for><span class="tab tab-more">More<svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-dots-horizontal"></use></svg></span></div>
                 </div>
                 <div class="icon-group dlg-acts">
-                  <button type="button" class="btn btn-icon" onClick="{{ editDlg }}" aria-label="Edit dialog definition {{ dlgName }}" title="Edit dialog definition"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-edit-02"></use></svg></button>
-                  <button type="button" class="btn btn-icon dep-btn" onClick="{{ openDeps }}" aria-label="Dependencies of {{ dlgName }}" title="Dependencies"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-dependencies"></use></svg></button>
-                  <button type="button" class="btn btn-icon" onClick="{{ delDlg }}" disabled="{{ cantDelDlg }}" aria-label="Delete dialog definition {{ dlgName }}" title="{{ delDlgTitle }}"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-trash-01"></use></svg></button>
+                  <button type="button" class="btn btn-tertiary btn-icon" onClick="{{ editDlg }}" aria-label="Edit dialog definition {{ dlgName }}" title="Edit dialog definition"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-edit-02"></use></svg></button>
+                  <button type="button" class="btn btn-tertiary btn-icon dep-btn" onClick="{{ openDeps }}" aria-label="Dependencies of {{ dlgName }}" title="Dependencies"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-dependencies"></use></svg></button>
+                  <button type="button" class="btn btn-tertiary btn-icon" onClick="{{ delDlg }}" disabled="{{ cantDelDlg }}" aria-label="Delete dialog definition {{ dlgName }}" title="{{ delDlgTitle }}"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-trash-01"></use></svg></button>
                 </div>
                 <button type="button" class="btn" onClick="{{ newDlg }}" aria-label="Add dialog definition"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-plus"></use></svg>Dialog</button>
               </div>
